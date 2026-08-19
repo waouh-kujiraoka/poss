@@ -1,0 +1,84 @@
+@use "../../global" as *;
+
+/* Support Project (POSSの支援)
+-----------------------------*/
+.p-support {
+  padding: 6rem 0;
+  background-color: $color-white;
+
+  @include mqMin(md) {
+    padding: 10rem 0;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    margin-bottom: 4rem;
+
+    // @include mqMin(sm) {
+    //   grid-template-columns: repeat(2, 1fr);
+    // }
+
+    @include mqMin(md) {
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+    }
+  }
+
+  &__card {
+    background-color: $color-bg-light;
+    border-radius: 16px;
+    border: 1px solid $color-border;
+    display: flex;
+    flex-direction: column;
+    transition: all 0.3s ease;
+    padding: 3.2rem 2.4rem;
+
+    @include mqMax(md) {
+      align-items: center;
+      padding: 2rem 2.4rem;
+    }
+
+    &:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px rgba(21, 42, 74, 0.08);
+      background-color: $color-white;
+    }
+  }
+
+  &__step {
+    font-size: 1.2rem;
+    font-weight: 800;
+    letter-spacing: 0.15em;
+    color: $color-white;
+    background-color: $color-navy;
+    padding: 0.4rem 1.2rem;
+    border-radius: 20px;
+    margin-bottom: 1.6rem;
+    font-family: 'Montserrat', sans-serif;
+    margin-inline: auto;
+
+    @include mqMin(md) {}
+  }
+
+  &__card-title {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: $color-navy;
+    margin-bottom: 1rem;
+    line-height: 1.4;
+    text-align: center;
+  }
+
+  &__card-desc {
+    font-size: 1.4rem;
+    line-height: 1.6;
+    color: $color-text-sub;
+    text-align: center;
+  }
+
+  &__btn-wrap {
+    text-align: center;
+  }
+}

@@ -1,0 +1,74 @@
+@use "../global" as *;
+
+/* -----------------------
+Base
+ - 初期設定ファイル
+----------------------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: calc(10vw / 3.75);
+
+  @include mqMin(md) {
+    font-size: 62.5%;
+    scroll-behavior: smooth;
+  }
+}
+
+section[id],
+[id] {
+  scroll-margin-top: 70px;
+
+  @include mqMin(md) {
+    scroll-margin-top: 80px;
+  }
+}
+
+
+body {
+  font-family: 'Noto Sans JP', 'Montserrat', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 1.5rem;
+  line-height: 1.8;
+  color: $color-text;
+  background-color: $color-white;
+  letter-spacing: 0.05em;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  vertical-align: bottom;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: opacity 0.3s ease, color 0.3s ease;
+
+  &:hover {
+    opacity: 0.8;
+  }
+}
+
+ul,
+ol {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+  margin: 0;
+}

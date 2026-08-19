@@ -1,0 +1,19 @@
+@use "../../global" as *;
+
+/* Utility
+-----------------------------*/
+.u-sp-only {
+  @include mqMin(md) {
+    display: none !important;
+  }
+}
+
+.u-pc-only {
+  @include mqMax(md) {
+    display: none !important;
+  }
+}
+
+.u-center {
+  text-align: center;
+}

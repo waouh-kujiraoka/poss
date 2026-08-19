@@ -1,0 +1,39 @@
+@use "sass:map";
+
+/* -----------------------
+Mixin
+ - ブレイクポイント定義ファイル
+----------------------- */
+
+/*------------------------------------------
+   1025 ~   - デスクトップ（デフォルトのグリッド）
+   1024-768    - タブレット横長
+   768-480     - タブレット縦長
+   480-less    - スマホ
+--------------------------------------------*/
+$breakpoints: (
+  "sm": "screen and (min-width: 376px)",
+  "md": "screen and (min-width: 768px)",
+  "lg": "screen and (min-width: 1025px)",
+  "xl": "screen and (min-width: 1441px)",
+) !default;
+
+$breakpoints-max: (
+  "sm": "screen and (max-width: 375px)",
+  "md": "screen and (max-width: 767px)",
+  "lg": "screen and (max-width: 1024px)",
+  "xl": "screen and (max-width: 1440px)",
+) !default;
+
+// media query
+@mixin mqMin($breakpoint) {
+  @media #{map.get($breakpoints, $breakpoint)} {
+    @content;
+  }
+}
+
+@mixin mqMax($breakpoint-max) {
+  @media #{map.get($breakpoints-max, $breakpoint-max)} {
+    @content;
+  }
+}

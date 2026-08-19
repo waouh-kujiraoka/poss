@@ -1,0 +1,14 @@
+/* -----------------------
+Function
+ - 計算式の関数など設定
+----------------------- */
+
+@function vwSp($size, $viewport:375) {
+  $rate: calc(100 / $viewport);
+  @return $rate * $size * 1vw;
+}
+
+@function vwPc($size, $viewport:1366) {
+  $rate: calc(100 / $viewport);
+  @return $rate * $size * 1vw;
+}

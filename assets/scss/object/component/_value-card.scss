@@ -1,0 +1,50 @@
+@use "../../global" as *;
+
+/* Value Card Component
+-----------------------------*/
+.c-value-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 2.4rem 1.6rem;
+  background-color: $color-white;
+  border-radius: 12px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+  }
+
+  &__icon {
+    width: 48px;
+    height: 48px;
+    margin-bottom: 1.6rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: $color-text;
+
+    svg {
+      width: 100%;
+      height: 100%;
+      stroke-width: 1.5;
+    }
+  }
+
+  &__title {
+    font-size: 1.6rem;
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 1.2rem;
+    font-family: 'Montserrat', 'Noto Sans JP', sans-serif;
+    color: $color-text;
+  }
+
+  &__desc {
+    font-size: 1.3rem;
+    line-height: 1.7;
+    color: $color-text-sub;
+  }
+}

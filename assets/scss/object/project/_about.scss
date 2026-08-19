@@ -1,0 +1,117 @@
+@use "../../global" as *;
+
+/* About Project
+-----------------------------*/
+.p-about {
+  padding: 6rem 0;
+  background-color: $color-white;
+  position: relative;
+  overflow: hidden;
+
+  @include mqMin(md) {
+    padding: 10rem 0;
+  }
+
+  // Minimal geometric background pattern (concentric circles & dot matrix)
+  &::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: -10%;
+    transform: translateY(-50%);
+    width: 500px;
+    height: 500px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 600' fill='none'%3E%3Ccircle cx='300' cy='300' r='270' stroke='%23152A4A' stroke-width='1.5' stroke-dasharray='6 8' opacity='0.05'/%3E%3Ccircle cx='300' cy='300' r='190' stroke='%23152A4A' stroke-width='1' opacity='0.04'/%3E%3Ccircle cx='300' cy='300' r='110' stroke='%23152A4A' stroke-width='1' stroke-dasharray='3 5' opacity='0.04'/%3E%3Ccircle cx='180' cy='180' r='2.5' fill='%23152A4A' opacity='0.06'/%3E%3Ccircle cx='210' cy='180' r='2.5' fill='%23152A4A' opacity='0.06'/%3E%3Ccircle cx='240' cy='180' r='2.5' fill='%23152A4A' opacity='0.06'/%3E%3Ccircle cx='180' cy='210' r='2.5' fill='%23152A4A' opacity='0.06'/%3E%3Ccircle cx='210' cy='210' r='2.5' fill='%23152A4A' opacity='0.06'/%3E%3Ccircle cx='240' cy='210' r='2.5' fill='%23152A4A' opacity='0.06'/%3E%3C/svg%3E");
+    background-size: contain;
+    background-repeat: no-repeat;
+    pointer-events: none;
+    z-index: 0;
+
+    @include mqMin(md) {
+      width: 700px;
+      height: 700px;
+      left: -8%;
+    }
+  }
+
+  &__inner {
+    position: relative;
+    z-index: 1;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 2.4rem;
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 4rem;
+
+    @include mqMin(md) {
+      padding: 0 4rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 6rem;
+    }
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  &__title {
+    font-size: 2.4rem;
+    font-weight: 700;
+    line-height: 1.5;
+    margin-bottom: 2.8rem;
+    color: $color-navy;
+
+    @include mqMin(md) {
+      font-size: 3.2rem;
+    }
+  }
+
+  &__text {
+    font-size: 1.5rem;
+    line-height: 2.1;
+    color: $color-text-sub;
+    margin-bottom: 3.6rem;
+
+    @include mqMin(md) {
+      font-size: 1.6rem;
+    }
+
+    p {
+      margin-bottom: 1.2rem;
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+  }
+
+  &__highlight {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: $color-navy;
+
+    @include mqMin(md) {
+      font-size: 2.2rem;
+    }
+  }
+
+  &__image-wrap {
+    width: 100%;
+
+    img {
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+      object-fit: cover;
+      box-shadow: 0 12px 32px rgba(21, 42, 74, 0.06);
+    }
+  }
+}
+
+
+

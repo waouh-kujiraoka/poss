@@ -1,0 +1,63 @@
+@use "../../global" as *;
+
+/* News & Pickup Project
+-----------------------------*/
+.p-news-pickup {
+  padding: 6rem 0;
+  background-color: $color-bg-light;
+
+  @include mqMin(md) {
+    padding: 10rem 0;
+  }
+
+  &__inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 2.4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 6rem;
+
+    @include mqMin(md) {
+      padding: 0 4rem;
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 6rem;
+      align-items: start;
+    }
+  }
+
+  &__news-side {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__news-header {
+    margin-bottom: 2rem;
+  }
+
+  &__news-title {
+    font-size: 2.4rem;
+    font-weight: 700;
+    color: $color-text;
+
+    @include mqMin(md) {
+      font-size: 2.8rem;
+    }
+  }
+
+  &__news-list {
+    margin-bottom: 2.4rem;
+  }
+
+  &__cards-side {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+
+    @include mqMin(md) {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.6rem;
+    }
+  }
+}
