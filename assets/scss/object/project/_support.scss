@@ -56,7 +56,7 @@
     padding: 0.4rem 1.2rem;
     border-radius: 20px;
     margin-bottom: 1.6rem;
-    font-family: 'Montserrat', sans-serif;
+    font-family: $font-ui;
     margin-inline: auto;
 
     @include mqMin(md) {}
@@ -69,6 +69,7 @@
     margin-bottom: 1rem;
     line-height: 1.4;
     text-align: center;
+    font-family: $font-heading;
   }
 
   &__card-desc {

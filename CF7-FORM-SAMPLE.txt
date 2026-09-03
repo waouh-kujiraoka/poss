@@ -1,0 +1,141 @@
+Contact Form 7 管理画面の「フォーム」タブに、以下の FORM から END FORM までを貼り付けてください。
+
+FORM
+
+<div class="form-row">
+  <div class="label">お名前 <span class="req">*必須</span></div>
+  <div class="input">
+    [text* your-name autocomplete:name placeholder "例：山田 太郎"]
+  </div>
+</div>
+
+<div class="form-row">
+  <div class="label">年齢 <span class="opt-tag">オプション</span></div>
+  <div class="input">
+    [number your-age min:0 max:120 placeholder "例：28"]
+  </div>
+</div>
+
+<div class="form-row">
+  <div class="label">電話番号 <span class="req">*必須</span></div>
+  <div class="input">
+    [tel* your-tel autocomplete:tel placeholder "例：090-0000-0000"]
+  </div>
+</div>
+
+<div class="form-row">
+  <div class="label">メールアドレス <span class="req">*必須</span></div>
+  <div class="input">
+    [email* your-email autocomplete:email placeholder "例：your@example.com"]
+  </div>
+</div>
+
+<fieldset class="form-row">
+  <legend class="label">
+    ご希望の内容 <span class="req">*必須</span>
+  </legend>
+  <div class="input">
+    <div class="choices">
+      [radio* purpose use_label_element default:1 "見学を希望" "相談を希望" "その他"]
+    </div>
+  </div>
+</fieldset>
+
+<fieldset class="form-row">
+  <legend class="label">
+    ご希望の連絡方法 <span class="req">*必須</span>
+  </legend>
+  <div class="input">
+    <div class="choices horizontal">
+      [radio* contact-method use_label_element default:1 "電話" "メール" "どちらでも可"]
+    </div>
+  </div>
+</fieldset>
+
+<div class="form-row">
+  <div class="label">お問い合わせ内容 <span class="opt-tag">オプション</span></div>
+  <div class="input">
+    [textarea your-message placeholder "ご相談内容や、聞いてみたいことなど、自由にご記入ください。"]
+  </div>
+</div>
+
+<label class="consent">
+  [acceptance privacy-consent]
+  <span class="box"></span>
+  <span class="txt"><a href="/privacy-policy/" target="_blank" rel="noopener">個人情報保護方針</a>に同意のうえ、送信します。<br />ご入力いただいた情報は、お問い合わせへのご対応のみに使用いたします。</span>
+  [/acceptance]
+</label>
+
+<div class="submit-row">
+  [submit class:btn class:btn-primary "この内容で送信する"]
+  <p class="note">
+    お問い合わせから2〜3営業日以内に担当者よりご連絡いたします。
+  </p>
+</div>
+END FORM
+
+
+Contact Form 7 管理画面の「メール」タブに、以下を設定してください。
+
+送信先:
+[_site_admin_email]
+
+送信元:
+[_site_title] <[your-email]>
+
+題名:
+【[_site_title]】お問い合わせがありました
+
+追加ヘッダー:
+Reply-To: [your-email]
+
+メッセージ本文:
+お問い合わせがありました。
+
+お名前: [your-name]
+年齢: [your-age]
+電話番号: [your-tel]
+メールアドレス: [your-email]
+ご希望の内容: [purpose]
+ご希望の連絡方法: [contact-method]
+
+お問い合わせ内容:
+[your-message]
+
+--
+このメールは [_site_title] のお問い合わせフォームから送信されました。
+
+
+Contact Form 7 管理画面の「メール (2)」を有効にし、以下を設定してください。
+
+送信先:
+[your-email]
+
+送信元:
+[_site_title] <[_site_admin_email]>
+
+題名:
+【[_site_title]】お問い合わせを受け付けました
+
+追加ヘッダー:
+Reply-To: [_site_admin_email]
+
+メッセージ本文:
+[your-name] 様
+
+このたびは [_site_title] へお問い合わせいただき、ありがとうございます。
+以下の内容で承りました。
+担当者より2〜3営業日以内にご連絡いたします。
+
+お名前: [your-name]
+年齢: [your-age]
+電話番号: [your-tel]
+メールアドレス: [your-email]
+ご希望の内容: [purpose]
+ご希望の連絡方法: [contact-method]
+
+お問い合わせ内容:
+[your-message]
+
+--
+[_site_title]

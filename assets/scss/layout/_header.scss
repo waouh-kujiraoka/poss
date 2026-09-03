@@ -34,11 +34,23 @@
   }
 
   &__logo {
-    font-size: 2.2rem;
-    font-weight: 800;
-    letter-spacing: 0.12em;
-    color: $color-navy;
-    font-family: 'Montserrat', sans-serif;
+    display: inline-flex;
+    align-items: center;
+
+    img {
+      display: block;
+    }
+
+    &-mark {
+      width: 40px;
+      height: 50px;
+      // margin-right: 16px;
+    }
+
+    &-text {
+      width: 88px;
+      height: auto;
+    }
   }
 
   &__nav {
@@ -56,7 +68,7 @@
     font-weight: 500;
     color: $color-text;
     letter-spacing: 0.05em;
-    font-family: 'Montserrat', 'Noto Sans JP', sans-serif;
+    font-family: $font-ui;
 
     @include mqMin(md) {
       font-size: 1.4rem;

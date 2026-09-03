@@ -1,0 +1,498 @@
+@use "../../global" as *;
+
+/* About Page
+-----------------------------*/
+body[data-page-type="about"] {
+  background: $color-white;
+  color: #243a5a;
+
+  main {
+    padding-top: 80px;
+  }
+
+  .page-hero {
+    min-height: 680px;
+    display: grid;
+    grid-template-columns: 57% 43%;
+    grid-template-areas: "copy photo";
+    max-width: 1280px;
+    margin-inline: auto;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .page-hero .photo {
+    grid-area: photo;
+    min-height: 680px;
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    filter: saturate(0.95) brightness(1.02);
+  }
+
+  .page-hero .copy {
+    grid-area: copy;
+    background: $color-white;
+    padding: 96px 56px 80px 64px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 64px;
+    font-family: $font-display;
+    font-size: 1rem;
+    letter-spacing: 0.2em;
+    color: #a8b4c6;
+    text-transform: uppercase;
+  }
+
+  .breadcrumb .cur {
+    color: #60718a;
+  }
+
+  .page-hero .en-title {
+    margin-bottom: 24px;
+    font-family: $font-display;
+    font-size: clamp(4.2rem, 4.8vw, 6rem);
+    line-height: 1.05;
+    color: #234268;
+    letter-spacing: 0.01em;
+  }
+
+  .page-hero h1 {
+    margin: 0;
+    font-family: $font-heading;
+    font-size: clamp(3rem, 2.6vw, 4rem);
+    line-height: 1.7;
+    letter-spacing: 0.09em;
+    color: #273c5c;
+    font-weight: 500;
+  }
+
+  .page-hero .sub {
+    margin-top: 34px;
+    font-family: $font-heading;
+    font-size: 1.2rem;
+    line-height: 2;
+    letter-spacing: 0.1em;
+    color: #667a93;
+  }
+
+  .concept,
+  .attitude {
+    padding: 128px 100px;
+  }
+
+  .concept {
+    background: $color-white;
+  }
+
+  .concept-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(330px, 430px);
+    gap: 86px;
+    align-items: start;
+  }
+
+  .eyebrow {
+    font-family: $font-display;
+    font-size: 1rem;
+    letter-spacing: 0.42em;
+    color: #9cafc5;
+    text-transform: uppercase;
+  }
+
+  .concept .en-lead {
+    margin-top: 20px;
+    font-family: $font-display;
+    font-size: clamp(3.2rem, 3.4vw, 4.4rem);
+    font-weight: 300;
+    color: #213e66;
+    line-height: 1.2;
+  }
+
+  .concept h2 {
+    margin-top: 20px;
+    font-family: $font-heading;
+    font-size: clamp(2.8rem, 3vw, 4.2rem);
+    line-height: 1.55;
+    letter-spacing: 0.08em;
+    color: #243a5b;
+    font-weight: 500;
+  }
+
+  .concept .body {
+    margin-top: 30px;
+    font-size: 1.25rem;
+    line-height: 2.3;
+    letter-spacing: 0.08em;
+    color: #697b96;
+  }
+
+  .concept .body p + p {
+    margin-top: 16px;
+  }
+
+  .concept-side {
+    position: relative;
+    padding-right: 62px;
+  }
+
+  .concept-side .photo {
+    width: min(100%, 402px);
+    height: 520px;
+    margin-left: 0;
+    margin-right: auto;
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+  }
+
+  .concept-side .vert {
+    position: absolute;
+    right: 10px;
+    top: 58px;
+    writing-mode: vertical-rl;
+    white-space: nowrap;
+    font-family: $font-heading;
+    font-size: 1.4rem;
+    letter-spacing: 0.62em;
+    color: #6d7f99;
+    height: 340px;
+  }
+
+  .values-band {
+    padding: 128px 100px;
+    background: $color-bg-light;
+  }
+
+  .values-band .inner {
+    max-width: 1000px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .values-band h2 {
+    margin-top: 16px;
+    font-family: $font-heading;
+    font-size: clamp(3rem, 3vw, 4.8rem);
+    line-height: 1.7;
+    letter-spacing: 0.08em;
+    color: #253c5c;
+    font-weight: 500;
+  }
+
+  .values-band .body {
+    max-width: 640px;
+    margin: 44px auto 0;
+    font-size: 1.25rem;
+    line-height: 2.25;
+    letter-spacing: 0.08em;
+    color: #72839b;
+  }
+
+  .values-band .body p + p {
+    margin-top: 16px;
+  }
+
+  .photo-split {
+    min-height: 460px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .photo-split .p1,
+  .photo-split .p2 {
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+  }
+
+  .photo-split .p1 {
+    background-image: url("../img/about-meeting.jpg");
+  }
+
+  .photo-split .p2 {
+    background-image: url("../img/detail-hands.jpg");
+  }
+
+  .attitude {
+    padding-top: 130px;
+    padding-bottom: 126px;
+  }
+
+  .attitude-head {
+    text-align: center;
+    margin-bottom: 72px;
+  }
+
+  .attitude-head h2 {
+    margin-top: 16px;
+    font-family: $font-heading;
+    font-size: clamp(2.8rem, 3vw, 4.4rem);
+    color: #243b5b;
+    line-height: 1.55;
+  }
+
+  .attitude-list {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 42px;
+  }
+
+  .att .num {
+    font-family: $font-display;
+    font-size: 1rem;
+    letter-spacing: 0.36em;
+    color: #9fb0c5;
+  }
+
+  .att .rule {
+    margin-top: 12px;
+    height: 1px;
+    background: #dde3ee;
+    position: relative;
+  }
+
+  .att .rule::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: -2px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #28456f;
+  }
+
+  .att h4 {
+    margin-top: 20px;
+    font-family: $font-heading;
+    font-size: 2.8rem;
+    line-height: 1.6;
+    color: #294162;
+    font-weight: 500;
+  }
+
+  .att p {
+    margin-top: 14px;
+    font-size: 1.2rem;
+    line-height: 2.1;
+    letter-spacing: 0.08em;
+    color: #72839a;
+  }
+
+  .company {
+    padding: 120px 100px;
+    background: #f1ede4;
+  }
+
+  .company-inner {
+    max-width: 1240px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 340px minmax(0, 1fr);
+    gap: 80px;
+    align-items: start;
+  }
+
+  .company h2 {
+    margin-top: 16px;
+    font-family: $font-heading;
+    font-size: clamp(3rem, 3vw, 4.2rem);
+    color: #243b5b;
+    line-height: 1.5;
+    font-weight: 500;
+  }
+
+  .company .sub {
+    margin-top: 16px;
+    font-size: 1.2rem;
+    line-height: 2.1;
+    letter-spacing: 0.08em;
+    color: #738197;
+  }
+
+  .profile {
+    border-top: 1px solid #ddd6c8;
+  }
+
+  .profile .row {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 32px;
+    padding: 20px 4px;
+    border-bottom: 1px solid #ddd6c8;
+  }
+
+  .profile .k {
+    font-family: $font-display;
+    font-size: 1rem;
+    letter-spacing: 0.28em;
+    color: #98a6ba;
+    text-transform: uppercase;
+  }
+
+  .profile .k .jp {
+    display: block;
+    margin-top: 4px;
+    font-family: $font-heading;
+    font-size: 1.1rem;
+    color: #70829d;
+    letter-spacing: 0.08em;
+  }
+
+  .profile .v {
+    font-size: 1.2rem;
+    letter-spacing: 0.07em;
+    color: #2a4263;
+    line-height: 1.9;
+  }
+
+  .profile .v .placeholder {
+    color: #9bacbf;
+    letter-spacing: 0.12em;
+    font-family: $font-display;
+  }
+
+  .universal-cta {
+    padding: 128px 100px;
+    background: $color-white;
+    text-align: center;
+  }
+
+  .universal-cta h2 {
+    margin-top: 16px;
+    font-family: $font-heading;
+    font-size: clamp(3.2rem, 3.2vw, 5.4rem);
+    line-height: 1.65;
+    color: #213a61;
+    font-weight: 500;
+  }
+
+  .universal-cta .sub {
+    max-width: 680px;
+    margin: 20px auto 0;
+    font-size: 1.2rem;
+    line-height: 2.1;
+    letter-spacing: 0.08em;
+    color: #73849c;
+  }
+
+  .btns {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 32px;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    min-width: 206px;
+    padding: 12px 20px;
+    border-radius: 999px;
+    border: 1px solid #2a456d;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 1.1rem;
+    letter-spacing: 0.08em;
+    font-weight: 500;
+  }
+
+  .btn-primary {
+    color: $color-white;
+    border-color: transparent;
+    background: linear-gradient(135deg, #1f3b64 0%, #102b49 100%);
+  }
+
+  .btn-outline {
+    color: #2a456d;
+    background: $color-white;
+  }
+
+  .btn .arrow {
+    width: 9px;
+    height: 9px;
+    border-top: 1.5px solid currentColor;
+    border-right: 1.5px solid currentColor;
+    transform: rotate(45deg);
+  }
+
+  @include mqMax(md) {
+    main {
+      padding-top: 70px;
+    }
+
+    .concept-inner,
+    .photo-split,
+    .attitude-list,
+    .company-inner {
+      grid-template-columns: 1fr;
+      grid-template-areas: none;
+    }
+
+    .page-hero {
+      min-height: auto;
+      display: flex;
+      flex-direction: column;
+      background: $color-white;
+    }
+
+    .page-hero .photo {
+      height: clamp(170px, 42vw, 220px);
+      min-height: 0;
+      aspect-ratio: auto;
+      overflow: hidden;
+      background-position: center 28%;
+      display: block;
+      width: 100%;
+      flex: 0 0 auto;
+    }
+
+    .page-hero .copy {
+      padding: 36px 24px 48px;
+      background: $color-white;
+    }
+
+    .breadcrumb {
+      margin-bottom: 34px;
+    }
+
+    .concept,
+    .values-band,
+    .attitude,
+    .company,
+    .universal-cta {
+      padding: 90px 24px;
+    }
+
+    .concept-side .photo {
+      width: 100%;
+      height: 380px;
+      margin-left: 0;
+      margin-right: 0;
+    }
+
+    .concept-side .vert {
+      right: 8px;
+      top: 24px;
+      font-size: 1.2rem;
+    }
+
+    .profile .row {
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+  }
+}

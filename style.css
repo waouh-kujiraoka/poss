@@ -1,0 +1,20 @@
+/*!
+Theme Name: POSS
+Theme URI: 
+Author: 
+Author URI: 
+Description: POSS就労移行支援事業所のWordPressテーマ。一人ひとりの可能性を信じて支援するPOSSのWebサイトです。
+Version: 1.0.0
+Requires at least: 5.0
+Tested up to: 6.4
+Requires PHP: 7.4
+License: GPL v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: poss-theme
+Domain Path: /languages
+
+This theme, like WordPress, is licensed under the GPL.
+Use it to make something cool, have fun, and share what you've learned.
+*/
+
+/* Stylesheet is loaded dynamically by functions.php */

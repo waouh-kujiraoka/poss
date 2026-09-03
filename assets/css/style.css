@@ -9,6 +9,8 @@ Mixin
    768-480     - タブレット縦長
    480-less    - スマホ
 --------------------------------------------*/
+/* fontFamily
+-----------------------------*/
 /* -----------------------
 Valiables.scss
  - 変数定義ファイル
@@ -32,7 +34,7 @@ Base
 }
 
 html {
-  font-size: 2.6666666667vw;
+  font-size: max(12px, 2.6666666667vw);
 }
 @media screen and (min-width: 768px) {
   html {
@@ -53,7 +55,7 @@ section[id],
 }
 
 body {
-  font-family: "Noto Sans JP", "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: "Noto Sans JP", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   font-size: 1.5rem;
   line-height: 1.8;
   color: #222222;
@@ -363,11 +365,19 @@ fieldset {
   }
 }
 .l-header__logo {
-  font-size: 2.2rem;
-  font-weight: 800;
-  letter-spacing: 0.12em;
-  color: #152A4A;
-  font-family: "Montserrat", sans-serif;
+  display: inline-flex;
+  align-items: center;
+}
+.l-header__logo img {
+  display: block;
+}
+.l-header__logo-mark {
+  width: 40px;
+  height: 50px;
+}
+.l-header__logo-text {
+  width: 88px;
+  height: auto;
 }
 .l-header__nav {
   display: none;
@@ -423,95 +433,231 @@ fieldset {
   visibility: visible;
 }
 
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+.header-inner {
+  max-width: 1280px;
+  min-height: 70px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2.4rem;
+}
+.logo {
+  display: inline-flex;
+  align-items: center;
+}
+.logo .custom-logo-link,
+.site-title {
+  display: inline-flex;
+  align-items: center;
+  color: #152A4A;
+  font-family: "Montserrat", "Noto Sans JP", sans-serif;
+  font-size: 2rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.logo .custom-logo {
+  display: block;
+  width: auto;
+  max-height: 50px;
+}
+.site-nav .nav-list {
+  display: flex;
+  align-items: center;
+  gap: 2.8rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.site-nav .nav-list a {
+  color: #222222;
+  font-family: "Montserrat", "Noto Sans JP", sans-serif;
+  font-size: 1.4rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-decoration: none;
+}
+.site-nav .nav-list a:hover,
+.site-nav .current-menu-item > a {
+  color: #152A4A;
+}
+.hamburger {
+  display: none;
+}
+@media screen and (min-width: 768px) {
+  .header-inner {
+    min-height: 80px;
+    padding: 0 4rem;
+  }
+}
+
 /* Footer Layout
 -----------------------------*/
 .l-footer {
-  background-color: #edf0f5;
-  padding: 6rem 0 4rem;
+  background-color: #ffffff;
+  border-top: 1px solid #e2e8f0;
+  padding: 7.2rem 0 3.8rem;
   color: #222222;
 }
 .l-footer__inner {
-  max-width: 1280px;
+  max-width: 1600px;
   margin: 0 auto;
-  padding: 0 2.4rem;
+  padding: 0 5.6rem;
   display: grid;
   grid-template-columns: 1fr;
-  gap: 4rem;
+  gap: 4.2rem;
 }
 @media screen and (min-width: 768px) {
   .l-footer__inner {
-    grid-template-columns: 2fr 1fr 1.5fr;
-    padding: 0 4rem;
-    gap: 4rem;
+    grid-template-columns: 1.35fr 1fr 1fr 1fr;
+    gap: 5.6rem;
   }
 }
-.l-footer__info {
+.l-footer__group {
   display: flex;
   flex-direction: column;
 }
+.l-footer__group--brand {
+  padding-right: 2rem;
+}
+.l-footer__group-title {
+  margin: 0 0 2.2rem;
+  font-size: 1.2rem;
+  letter-spacing: 0.38em;
+  color: #8ea0ba;
+  font-family: "Montserrat", "Noto Sans JP", sans-serif;
+  font-weight: 700;
+}
+.l-footer__list {
+  display: grid;
+  gap: 1.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
 .l-footer__logo {
-  font-size: 2.4rem;
-  font-weight: 800;
-  letter-spacing: 0.12em;
-  color: #152A4A;
-  font-family: "Montserrat", sans-serif;
-  margin-bottom: 1.6rem;
+  display: inline-flex;
+  align-items: center;
+  margin-bottom: 2.2rem;
+}
+.l-footer__logo img {
+  display: block;
+}
+.l-footer__logo-mark {
+  width: 40px;
+  height: 50px;
+}
+.l-footer__logo-text {
+  width: 150px;
+  height: auto;
 }
 .l-footer__desc {
-  font-size: 1.3rem;
-  line-height: 1.8;
-  color: #666666;
-  margin-bottom: 2.4rem;
+  font-size: 1.8rem;
+  line-height: 1.9;
+  color: #627592;
+  margin: 0;
 }
 .l-footer__copyright {
   font-size: 1.1rem;
-  color: #888888;
-  font-family: "Montserrat", sans-serif;
-  margin-top: auto;
-}
-.l-footer__nav {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1.2rem 2.4rem;
+  color: #a2afc1;
+  font-family: "Montserrat", "Noto Sans JP", sans-serif;
+  margin: 0;
+  letter-spacing: 0.08em;
 }
 .l-footer__nav-link {
-  font-size: 1.3rem;
-  color: #222222;
-  font-family: "Montserrat", "Noto Sans JP", sans-serif;
+  font-size: 1.9rem;
+  color: #304766;
+  font-family: "Noto Sans JP", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.45;
+  text-decoration: none;
 }
 .l-footer__nav-link:hover {
   color: #152A4A;
 }
-.l-footer__actions {
+.l-footer__bottom {
+  max-width: 1600px;
+  margin: 5.8rem auto 0;
+  padding: 2.8rem 5.6rem 0;
+  border-top: 1px solid #e2e8f0;
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 2rem;
-}
-@media screen and (min-width: 768px) {
-  .l-footer__actions {
-    align-items: flex-end;
-  }
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.6rem;
 }
 .l-footer__sns {
   display: flex;
-  gap: 1.2rem;
+  gap: 1.4rem;
 }
 .l-footer__sns-icon {
-  width: 36px;
-  height: 36px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
-  background-color: #152A4A;
-  color: #ffffff;
+  border: 1px solid #d9e2ee;
+  background-color: #ffffff;
+  color: #9caec4;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.4rem;
+  font-size: 1.7rem;
   transition: opacity 0.3s ease, transform 0.3s ease;
 }
 .l-footer__sns-icon:hover {
-  opacity: 0.85;
+  opacity: 1;
   transform: translateY(-2px);
+  color: #152A4A;
+  border-color: #c7d5e7;
+}
+.l-footer__sns-icon .x-mark {
+  font-family: Arial, sans-serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  line-height: 1;
+}
+@media screen and (max-width: 767px) {
+  .l-footer {
+    padding: 4.8rem 0 2.8rem;
+  }
+  .l-footer__inner {
+    padding: 0 2.4rem;
+    gap: 3.2rem;
+  }
+  .l-footer__group-title {
+    margin-bottom: 1.2rem;
+  }
+  .l-footer__logo {
+    margin-bottom: 1.4rem;
+  }
+  .l-footer__logo img.l-footer__logo-mark {
+    width: 50px;
+    height: 60px;
+  }
+  .l-footer__logo img.l-footer__logo-text {
+    width: 112px;
+  }
+  .l-footer__desc {
+    font-size: 1.4rem;
+  }
+  .l-footer__nav-link {
+    font-size: 1.6rem;
+  }
+  .l-footer__bottom {
+    margin-top: 3.8rem;
+    padding: 2rem 2.4rem 0;
+  }
+  .l-footer__sns-icon {
+    width: 40px;
+    height: 40px;
+    font-size: 1.5rem;
+  }
 }
 
 /* Main Layout & Containers
@@ -555,6 +701,15 @@ fieldset {
 
 @media screen and (max-width: 767px) {
   .u-pc-only {
+    display: none !important;
+  }
+}
+
+.pc-only {
+  display: inline;
+}
+@media screen and (max-width: 767px) {
+  .pc-only {
     display: none !important;
   }
 }
@@ -669,7 +824,7 @@ fieldset {
   letter-spacing: 0.15em;
   color: #152A4A;
   margin-bottom: 0.8rem;
-  font-family: "Montserrat", sans-serif;
+  font-family: "Montserrat", "Noto Sans JP", sans-serif;
   text-transform: uppercase;
 }
 .c-section-ttl__ja-sub {
@@ -684,6 +839,7 @@ fieldset {
   font-weight: 700;
   line-height: 1.4;
   color: #152A4A;
+  font-family: "Noto Serif JP", serif;
 }
 @media screen and (min-width: 768px) {
   .c-section-ttl__main {
@@ -776,7 +932,7 @@ fieldset {
   transform: translateX(4px);
 }
 .c-news-item__date {
-  font-family: "Montserrat", sans-serif;
+  font-family: "Montserrat", "Noto Sans JP", sans-serif;
   color: #152A4A;
   font-weight: 500;
   width: 90px;
@@ -948,7 +1104,7 @@ fieldset {
   font-weight: 700;
   color: #152A4A;
   margin-bottom: 1.2rem;
-  font-family: "Montserrat", sans-serif;
+  font-family: "Montserrat", "Noto Sans JP", sans-serif;
   letter-spacing: 0.1em;
 }
 @media screen and (min-width: 768px) {
@@ -963,6 +1119,7 @@ fieldset {
   color: #152A4A;
   line-height: 1.3;
   margin-bottom: 2rem;
+  font-family: "Noto Serif JP", serif;
 }
 @media screen and (min-width: 768px) {
   .p-hero__title {
@@ -1040,7 +1197,7 @@ fieldset {
     font-weight: 700;
     letter-spacing: 0.25em;
     color: #152A4A;
-    font-family: "Montserrat", sans-serif;
+    font-family: "Montserrat", "Noto Sans JP", sans-serif;
   }
   .p-hero__scroll::after {
     content: "";
@@ -1117,6 +1274,7 @@ fieldset {
   line-height: 1.5;
   margin-bottom: 2.8rem;
   color: #152A4A;
+  font-family: "Noto Serif JP", serif;
 }
 @media screen and (min-width: 768px) {
   .p-about__title {
@@ -1317,7 +1475,7 @@ fieldset {
   padding: 0.4rem 1.2rem;
   border-radius: 20px;
   margin-bottom: 1.6rem;
-  font-family: "Montserrat", sans-serif;
+  font-family: "Montserrat", "Noto Sans JP", sans-serif;
   margin-inline: auto;
 }
 .p-support__card-title {
@@ -1327,6 +1485,7 @@ fieldset {
   margin-bottom: 1rem;
   line-height: 1.4;
   text-align: center;
+  font-family: "Noto Serif JP", serif;
 }
 .p-support__card-desc {
   font-size: 1.4rem;
@@ -1383,7 +1542,7 @@ fieldset {
   font-weight: 800;
   line-height: 1;
   color: #152A4A;
-  font-family: "Montserrat", sans-serif;
+  font-family: "Montserrat", "Noto Sans JP", sans-serif;
   margin-bottom: 1.2rem;
   position: relative;
   display: inline-block;
@@ -1421,6 +1580,7 @@ fieldset {
   font-weight: 700;
   color: #152A4A;
   line-height: 1.5;
+  font-family: "Noto Serif JP", serif;
 }
 @media screen and (min-width: 768px) {
   .p-features__card-title {
@@ -1455,6 +1615,7 @@ fieldset {
   line-height: 1.4;
   color: #152A4A;
   margin-bottom: 1.6rem;
+  font-family: "Noto Serif JP", serif;
 }
 @media screen and (min-width: 768px) {
   .p-cta__title {
@@ -1524,7 +1685,7 @@ fieldset {
   font-weight: 600;
   letter-spacing: 0.15em;
   margin-bottom: 1.2rem;
-  font-family: "Montserrat", sans-serif;
+  font-family: "Montserrat", "Noto Sans JP", sans-serif;
   color: rgba(255, 255, 255, 0.9);
 }
 .p-mission__title {
@@ -1532,6 +1693,7 @@ fieldset {
   font-weight: 700;
   line-height: 1.5;
   margin-bottom: 2.4rem;
+  font-family: "Noto Serif JP", serif;
 }
 @media screen and (min-width: 768px) {
   .p-mission__title {
@@ -1646,6 +1808,1900 @@ fieldset {
   .p-news-pickup__cards-side {
     grid-template-columns: repeat(3, 1fr);
     gap: 1.6rem;
+  }
+}
+
+/* About Page
+-----------------------------*/
+body[data-page-type=about] {
+  background: #ffffff;
+  color: #243a5a;
+}
+body[data-page-type=about] main {
+  padding-top: 80px;
+}
+body[data-page-type=about] .page-hero {
+  min-height: 680px;
+  display: grid;
+  grid-template-columns: 57% 43%;
+  grid-template-areas: "copy photo";
+  max-width: 1280px;
+  margin-inline: auto;
+  width: 100%;
+  overflow: hidden;
+}
+body[data-page-type=about] .page-hero .photo {
+  grid-area: photo;
+  min-height: 680px;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  filter: saturate(0.95) brightness(1.02);
+}
+body[data-page-type=about] .page-hero .copy {
+  grid-area: copy;
+  background: #ffffff;
+  padding: 96px 56px 80px 64px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+body[data-page-type=about] .breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 64px;
+  font-family: "Outfit", sans-serif;
+  font-size: 1rem;
+  letter-spacing: 0.2em;
+  color: #a8b4c6;
+  text-transform: uppercase;
+}
+body[data-page-type=about] .breadcrumb .cur {
+  color: #60718a;
+}
+body[data-page-type=about] .page-hero .en-title {
+  margin-bottom: 24px;
+  font-family: "Outfit", sans-serif;
+  font-size: clamp(4.2rem, 4.8vw, 6rem);
+  line-height: 1.05;
+  color: #234268;
+  letter-spacing: 0.01em;
+}
+body[data-page-type=about] .page-hero h1 {
+  margin: 0;
+  font-family: "Noto Serif JP", serif;
+  font-size: clamp(3rem, 2.6vw, 4rem);
+  line-height: 1.7;
+  letter-spacing: 0.09em;
+  color: #273c5c;
+  font-weight: 500;
+}
+body[data-page-type=about] .page-hero .sub {
+  margin-top: 34px;
+  font-family: "Noto Serif JP", serif;
+  font-size: 1.2rem;
+  line-height: 2;
+  letter-spacing: 0.1em;
+  color: #667a93;
+}
+body[data-page-type=about] .concept,
+body[data-page-type=about] .attitude {
+  padding: 128px 100px;
+}
+body[data-page-type=about] .concept {
+  background: #ffffff;
+}
+body[data-page-type=about] .concept-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(330px, 430px);
+  gap: 86px;
+  align-items: start;
+}
+body[data-page-type=about] .eyebrow {
+  font-family: "Outfit", sans-serif;
+  font-size: 1rem;
+  letter-spacing: 0.42em;
+  color: #9cafc5;
+  text-transform: uppercase;
+}
+body[data-page-type=about] .concept .en-lead {
+  margin-top: 20px;
+  font-family: "Outfit", sans-serif;
+  font-size: clamp(3.2rem, 3.4vw, 4.4rem);
+  font-weight: 300;
+  color: #213e66;
+  line-height: 1.2;
+}
+body[data-page-type=about] .concept h2 {
+  margin-top: 20px;
+  font-family: "Noto Serif JP", serif;
+  font-size: clamp(2.8rem, 3vw, 4.2rem);
+  line-height: 1.55;
+  letter-spacing: 0.08em;
+  color: #243a5b;
+  font-weight: 500;
+}
+body[data-page-type=about] .concept .body {
+  margin-top: 30px;
+  font-size: 1.25rem;
+  line-height: 2.3;
+  letter-spacing: 0.08em;
+  color: #697b96;
+}
+body[data-page-type=about] .concept .body p + p {
+  margin-top: 16px;
+}
+body[data-page-type=about] .concept-side {
+  position: relative;
+  padding-right: 62px;
+}
+body[data-page-type=about] .concept-side .photo {
+  width: min(100%, 402px);
+  height: 520px;
+  margin-left: 0;
+  margin-right: auto;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+body[data-page-type=about] .concept-side .vert {
+  position: absolute;
+  right: 10px;
+  top: 58px;
+  writing-mode: vertical-rl;
+  white-space: nowrap;
+  font-family: "Noto Serif JP", serif;
+  font-size: 1.4rem;
+  letter-spacing: 0.62em;
+  color: #6d7f99;
+  height: 340px;
+}
+body[data-page-type=about] .values-band {
+  padding: 128px 100px;
+  background: #f8f9fb;
+}
+body[data-page-type=about] .values-band .inner {
+  max-width: 1000px;
+  margin: 0 auto;
+  text-align: center;
+}
+body[data-page-type=about] .values-band h2 {
+  margin-top: 16px;
+  font-family: "Noto Serif JP", serif;
+  font-size: clamp(3rem, 3vw, 4.8rem);
+  line-height: 1.7;
+  letter-spacing: 0.08em;
+  color: #253c5c;
+  font-weight: 500;
+}
+body[data-page-type=about] .values-band .body {
+  max-width: 640px;
+  margin: 44px auto 0;
+  font-size: 1.25rem;
+  line-height: 2.25;
+  letter-spacing: 0.08em;
+  color: #72839b;
+}
+body[data-page-type=about] .values-band .body p + p {
+  margin-top: 16px;
+}
+body[data-page-type=about] .photo-split {
+  min-height: 460px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+body[data-page-type=about] .photo-split .p1,
+body[data-page-type=about] .photo-split .p2 {
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+body[data-page-type=about] .photo-split .p1 {
+  background-image: url("../img/about-meeting.jpg");
+}
+body[data-page-type=about] .photo-split .p2 {
+  background-image: url("../img/detail-hands.jpg");
+}
+body[data-page-type=about] .attitude {
+  padding-top: 130px;
+  padding-bottom: 126px;
+}
+body[data-page-type=about] .attitude-head {
+  text-align: center;
+  margin-bottom: 72px;
+}
+body[data-page-type=about] .attitude-head h2 {
+  margin-top: 16px;
+  font-family: "Noto Serif JP", serif;
+  font-size: clamp(2.8rem, 3vw, 4.4rem);
+  color: #243b5b;
+  line-height: 1.55;
+}
+body[data-page-type=about] .attitude-list {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 42px;
+}
+body[data-page-type=about] .att .num {
+  font-family: "Outfit", sans-serif;
+  font-size: 1rem;
+  letter-spacing: 0.36em;
+  color: #9fb0c5;
+}
+body[data-page-type=about] .att .rule {
+  margin-top: 12px;
+  height: 1px;
+  background: #dde3ee;
+  position: relative;
+}
+body[data-page-type=about] .att .rule::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -2px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #28456f;
+}
+body[data-page-type=about] .att h4 {
+  margin-top: 20px;
+  font-family: "Noto Serif JP", serif;
+  font-size: 2.8rem;
+  line-height: 1.6;
+  color: #294162;
+  font-weight: 500;
+}
+body[data-page-type=about] .att p {
+  margin-top: 14px;
+  font-size: 1.2rem;
+  line-height: 2.1;
+  letter-spacing: 0.08em;
+  color: #72839a;
+}
+body[data-page-type=about] .company {
+  padding: 120px 100px;
+  background: #f1ede4;
+}
+body[data-page-type=about] .company-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 340px minmax(0, 1fr);
+  gap: 80px;
+  align-items: start;
+}
+body[data-page-type=about] .company h2 {
+  margin-top: 16px;
+  font-family: "Noto Serif JP", serif;
+  font-size: clamp(3rem, 3vw, 4.2rem);
+  color: #243b5b;
+  line-height: 1.5;
+  font-weight: 500;
+}
+body[data-page-type=about] .company .sub {
+  margin-top: 16px;
+  font-size: 1.2rem;
+  line-height: 2.1;
+  letter-spacing: 0.08em;
+  color: #738197;
+}
+body[data-page-type=about] .profile {
+  border-top: 1px solid #ddd6c8;
+}
+body[data-page-type=about] .profile .row {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 32px;
+  padding: 20px 4px;
+  border-bottom: 1px solid #ddd6c8;
+}
+body[data-page-type=about] .profile .k {
+  font-family: "Outfit", sans-serif;
+  font-size: 1rem;
+  letter-spacing: 0.28em;
+  color: #98a6ba;
+  text-transform: uppercase;
+}
+body[data-page-type=about] .profile .k .jp {
+  display: block;
+  margin-top: 4px;
+  font-family: "Noto Serif JP", serif;
+  font-size: 1.1rem;
+  color: #70829d;
+  letter-spacing: 0.08em;
+}
+body[data-page-type=about] .profile .v {
+  font-size: 1.2rem;
+  letter-spacing: 0.07em;
+  color: #2a4263;
+  line-height: 1.9;
+}
+body[data-page-type=about] .profile .v .placeholder {
+  color: #9bacbf;
+  letter-spacing: 0.12em;
+  font-family: "Outfit", sans-serif;
+}
+body[data-page-type=about] .universal-cta {
+  padding: 128px 100px;
+  background: #ffffff;
+  text-align: center;
+}
+body[data-page-type=about] .universal-cta h2 {
+  margin-top: 16px;
+  font-family: "Noto Serif JP", serif;
+  font-size: clamp(3.2rem, 3.2vw, 5.4rem);
+  line-height: 1.65;
+  color: #213a61;
+  font-weight: 500;
+}
+body[data-page-type=about] .universal-cta .sub {
+  max-width: 680px;
+  margin: 20px auto 0;
+  font-size: 1.2rem;
+  line-height: 2.1;
+  letter-spacing: 0.08em;
+  color: #73849c;
+}
+body[data-page-type=about] .btns {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 32px;
+  flex-wrap: wrap;
+}
+body[data-page-type=about] .btn {
+  min-width: 206px;
+  padding: 12px 20px;
+  border-radius: 999px;
+  border: 1px solid #2a456d;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 1.1rem;
+  letter-spacing: 0.08em;
+  font-weight: 500;
+}
+body[data-page-type=about] .btn-primary {
+  color: #ffffff;
+  border-color: transparent;
+  background: linear-gradient(135deg, #1f3b64 0%, #102b49 100%);
+}
+body[data-page-type=about] .btn-outline {
+  color: #2a456d;
+  background: #ffffff;
+}
+body[data-page-type=about] .btn .arrow {
+  width: 9px;
+  height: 9px;
+  border-top: 1.5px solid currentColor;
+  border-right: 1.5px solid currentColor;
+  transform: rotate(45deg);
+}
+@media screen and (max-width: 767px) {
+  body[data-page-type=about] main {
+    padding-top: 70px;
+  }
+  body[data-page-type=about] .concept-inner,
+  body[data-page-type=about] .photo-split,
+  body[data-page-type=about] .attitude-list,
+  body[data-page-type=about] .company-inner {
+    grid-template-columns: 1fr;
+    grid-template-areas: none;
+  }
+  body[data-page-type=about] .page-hero {
+    min-height: auto;
+    display: flex;
+    flex-direction: column;
+    background: #ffffff;
+  }
+  body[data-page-type=about] .page-hero .photo {
+    height: clamp(170px, 42vw, 220px);
+    min-height: 0;
+    aspect-ratio: auto;
+    overflow: hidden;
+    background-position: center 28%;
+    display: block;
+    width: 100%;
+    flex: 0 0 auto;
+  }
+  body[data-page-type=about] .page-hero .copy {
+    padding: 36px 24px 48px;
+    background: #ffffff;
+  }
+  body[data-page-type=about] .breadcrumb {
+    margin-bottom: 34px;
+  }
+  body[data-page-type=about] .concept,
+  body[data-page-type=about] .values-band,
+  body[data-page-type=about] .attitude,
+  body[data-page-type=about] .company,
+  body[data-page-type=about] .universal-cta {
+    padding: 90px 24px;
+  }
+  body[data-page-type=about] .concept-side .photo {
+    width: 100%;
+    height: 380px;
+    margin-left: 0;
+    margin-right: 0;
+  }
+  body[data-page-type=about] .concept-side .vert {
+    right: 8px;
+    top: 24px;
+    font-size: 1.2rem;
+  }
+  body[data-page-type=about] .profile .row {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+}
+
+/* Service Page
+-----------------------------*/
+body[data-page-type=service] {
+  background: #ffffff;
+  color: #243a5a;
+}
+body[data-page-type=service] main {
+  padding-top: 80px;
+}
+body[data-page-type=service] .page-hero {
+  min-height: 680px;
+  max-width: 1440px;
+  margin-inline: auto;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 57% 43%;
+  grid-template-areas: "copy photo";
+  overflow: hidden;
+}
+body[data-page-type=service] .page-hero .copy {
+  grid-area: copy;
+  background: #ffffff;
+  padding: 96px 56px 80px 64px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+body[data-page-type=service] .page-hero .photo {
+  grid-area: photo;
+  min-height: 680px;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  filter: saturate(0.95) brightness(1.02);
+}
+body[data-page-type=service] .breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 64px;
+  font-family: "Outfit", sans-serif;
+  font-size: 1rem;
+  letter-spacing: 0.2em;
+  color: #a8b4c6;
+  text-transform: uppercase;
+}
+body[data-page-type=service] .breadcrumb .cur {
+  color: #60718a;
+}
+body[data-page-type=service] .page-hero .en-title {
+  margin-bottom: 24px;
+  font-family: "Outfit", sans-serif;
+  font-size: clamp(4.2rem, 4.8vw, 6rem);
+  line-height: 1.05;
+  color: #234268;
+  letter-spacing: 0.01em;
+}
+body[data-page-type=service] .page-hero h1 {
+  margin: 0;
+  font-family: "Noto Serif JP", serif;
+  font-size: clamp(3rem, 2.6vw, 4rem);
+  line-height: 1.7;
+  letter-spacing: 0.09em;
+  color: #273c5c;
+  font-weight: 500;
+}
+body[data-page-type=service] .page-hero .sub {
+  margin-top: 34px;
+  font-family: "Noto Serif JP", serif;
+  font-size: 1.2rem;
+  line-height: 2;
+  letter-spacing: 0.1em;
+  color: #667a93;
+}
+body[data-page-type=service] .eyebrow {
+  font-family: "Outfit", sans-serif;
+  font-size: 1rem;
+  letter-spacing: 0.42em;
+  color: #9cafc5;
+  text-transform: uppercase;
+}
+body[data-page-type=service] .intro {
+  padding: 128px 100px;
+  background: #ffffff;
+}
+body[data-page-type=service] .intro-inner {
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: center;
+}
+body[data-page-type=service] .intro h2 {
+  margin-top: 16px;
+  font-family: "Noto Serif JP", serif;
+  font-size: clamp(3rem, 3vw, 4.8rem);
+  color: #253c5c;
+  line-height: 1.7;
+  font-weight: 500;
+}
+body[data-page-type=service] .intro .body {
+  margin-top: 40px;
+  font-size: 1.25rem;
+  line-height: 2.2;
+  letter-spacing: 0.08em;
+  color: #72839b;
+}
+body[data-page-type=service] .intro .body p + p {
+  margin-top: 18px;
+}
+body[data-page-type=service] .steps-block {
+  background: #f8f9fb;
+  padding: 118px 100px 110px;
+}
+body[data-page-type=service] .steps-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+}
+body[data-page-type=service] .steps-head {
+  text-align: center;
+  margin-bottom: 56px;
+}
+body[data-page-type=service] .steps-head h2 {
+  margin-top: 16px;
+  font-family: "Noto Serif JP", serif;
+  font-size: clamp(3rem, 3vw, 4.8rem);
+  line-height: 1.6;
+  color: #243b5b;
+  font-weight: 500;
+}
+body[data-page-type=service] .steps-head .lead {
+  margin-top: 16px;
+  font-size: 1.2rem;
+  line-height: 2;
+  color: #72839a;
+  letter-spacing: 0.08em;
+}
+body[data-page-type=service] .step-row {
+  display: grid;
+  grid-template-columns: 180px minmax(320px, 1fr) minmax(320px, 1fr);
+  gap: 36px;
+  padding: 34px 0;
+  border-top: 1px solid #dce3ee;
+}
+@media screen and (max-width: 1024px) {
+  body[data-page-type=service] .step-row {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding: 26px 0;
+  }
+}
+body[data-page-type=service] .step-row:last-child {
+  border-bottom: 1px solid #dce3ee;
+}
+body[data-page-type=service] .stepnum {
+  font-family: "Outfit", sans-serif;
+  font-size: 4.4rem;
+  color: #2d466a;
+  line-height: 1;
+  letter-spacing: 0.01em;
+}
+body[data-page-type=service] .stepnum .label {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 1rem;
+  letter-spacing: 0.36em;
+  color: #9fb0c5;
+}
+body[data-page-type=service] .step-row .title h3 {
+  margin: 0;
+  font-family: "Noto Serif JP", serif;
+  font-size: 3.2rem;
+  color: #2a4263;
+  line-height: 1.6;
+  font-weight: 500;
+}
+body[data-page-type=service] .step-row .title p {
+  margin-top: 12px;
+  font-size: 1.2rem;
+  color: #72839a;
+  line-height: 2.1;
+  letter-spacing: 0.08em;
+}
+body[data-page-type=service] .programs {
+  border-left: 1px solid #e1e7f1;
+  padding-left: 26px;
+}
+body[data-page-type=service] .programs .plabel {
+  font-family: "Outfit", sans-serif;
+  font-size: 1rem;
+  letter-spacing: 0.32em;
+  color: #9fb0c5;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+body[data-page-type=service] .programs ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 18px;
+}
+body[data-page-type=service] .programs li {
+  position: relative;
+  padding-left: 12px;
+  font-size: 1.2rem;
+  line-height: 1.9;
+  color: #5f7088;
+}
+body[data-page-type=service] .programs li::before {
+  content: "-";
+  position: absolute;
+  left: 0;
+  color: #8ea0ba;
+}
+body[data-page-type=service] .personal {
+  padding: 130px 100px;
+  background: #ffffff;
+}
+body[data-page-type=service] .personal-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(420px, 560px);
+  gap: 80px;
+  align-items: center;
+}
+@media screen and (max-width: 1024px) {
+  body[data-page-type=service] .personal-inner {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+}
+body[data-page-type=service] .personal h2 {
+  margin-top: 18px;
+  font-family: "Noto Serif JP", serif;
+  font-size: clamp(2.8rem, 3vw, 4.2rem);
+  line-height: 1.7;
+  color: #243a5b;
+  font-weight: 500;
+}
+body[data-page-type=service] .personal .body {
+  margin-top: 28px;
+  font-size: 1.2rem;
+  line-height: 2.15;
+  color: #72839a;
+  letter-spacing: 0.08em;
+}
+body[data-page-type=service] .personal .body p + p {
+  margin-top: 16px;
+}
+body[data-page-type=service] .personal .photo {
+  width: 100%;
+  min-height: 430px;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+body[data-page-type=service] .flow {
+  background: #f3f0e8;
+  padding: 118px 100px 112px;
+}
+body[data-page-type=service] .flow-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+}
+body[data-page-type=service] .flow-head {
+  text-align: center;
+  margin-bottom: 42px;
+}
+body[data-page-type=service] .flow-head h2 {
+  margin-top: 16px;
+  font-family: "Noto Serif JP", serif;
+  font-size: clamp(3rem, 3vw, 4.8rem);
+  line-height: 1.6;
+  color: #243b5b;
+  font-weight: 500;
+}
+body[data-page-type=service] .flow-head .lead {
+  margin-top: 14px;
+  font-size: 1.2rem;
+  line-height: 2;
+  color: #72839a;
+  letter-spacing: 0.08em;
+}
+body[data-page-type=service] .flow-list {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 10px;
+}
+body[data-page-type=service] .flow-item {
+  min-height: 84px;
+  background: #ffffff;
+  border: 1px solid #e0e6f0;
+  padding: 14px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+body[data-page-type=service] .flow-item .n {
+  font-family: "Outfit", sans-serif;
+  font-size: 1rem;
+  letter-spacing: 0.28em;
+  color: #9fb0c5;
+}
+body[data-page-type=service] .flow-item .t {
+  margin-top: 8px;
+  font-size: 1.2rem;
+  color: #445a79;
+  line-height: 1.4;
+}
+body[data-page-type=service] .flow-item.strong {
+  background: #1d375c;
+  border-color: #1d375c;
+}
+body[data-page-type=service] .flow-item.strong .n,
+body[data-page-type=service] .flow-item.strong .t {
+  color: #ffffff;
+}
+body[data-page-type=service] .universal-cta {
+  padding: 128px 100px;
+  background: #ffffff;
+  text-align: center;
+}
+body[data-page-type=service] .universal-cta h2 {
+  margin-top: 16px;
+  font-family: "Noto Serif JP", serif;
+  font-size: clamp(3.2rem, 3.2vw, 5.4rem);
+  line-height: 1.65;
+  color: #213a61;
+  font-weight: 500;
+}
+body[data-page-type=service] .universal-cta .sub {
+  max-width: 680px;
+  margin: 20px auto 0;
+  font-size: 1.2rem;
+  line-height: 2.1;
+  letter-spacing: 0.08em;
+  color: #73849c;
+}
+body[data-page-type=service] .btns {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 32px;
+  flex-wrap: wrap;
+}
+body[data-page-type=service] .btn {
+  min-width: 206px;
+  padding: 12px 20px;
+  border-radius: 999px;
+  border: 1px solid #2a456d;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 1.1rem;
+  letter-spacing: 0.08em;
+  font-weight: 500;
+}
+body[data-page-type=service] .btn-primary {
+  color: #ffffff;
+  border-color: transparent;
+  background: linear-gradient(135deg, #1f3b64 0%, #102b49 100%);
+}
+body[data-page-type=service] .btn-outline {
+  color: #2a456d;
+  background: #ffffff;
+}
+body[data-page-type=service] .btn .arrow {
+  width: 9px;
+  height: 9px;
+  border-top: 1.5px solid currentColor;
+  border-right: 1.5px solid currentColor;
+  transform: rotate(45deg);
+}
+@media screen and (max-width: 767px) {
+  body[data-page-type=service] main {
+    padding-top: 70px;
+  }
+  body[data-page-type=service] .page-hero {
+    min-height: auto;
+    display: flex;
+    flex-direction: column;
+    background: #ffffff;
+  }
+  body[data-page-type=service] .page-hero .photo {
+    height: clamp(170px, 42vw, 220px);
+    min-height: 0;
+    background-position: center 24%;
+    display: block;
+    width: 100%;
+    flex: 0 0 auto;
+    border-radius: 0 0 18px 18px;
+  }
+  body[data-page-type=service] .page-hero .copy {
+    padding: 36px 24px 48px;
+  }
+  body[data-page-type=service] .breadcrumb {
+    margin-bottom: 30px;
+  }
+  body[data-page-type=service] .intro,
+  body[data-page-type=service] .steps-block,
+  body[data-page-type=service] .personal,
+  body[data-page-type=service] .flow,
+  body[data-page-type=service] .universal-cta {
+    padding: 90px 24px;
+  }
+  body[data-page-type=service] .steps-head {
+    margin-bottom: 36px;
+  }
+  body[data-page-type=service] .step-row {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding: 26px 0;
+  }
+}
+@media screen and (max-width: 767px) and (max-width: 1024px) {
+  body[data-page-type=service] .step-row {
+    gap: 12px;
+  }
+}
+@media screen and (max-width: 767px) {
+  body[data-page-type=service] .stepnum {
+    font-size: 3.2rem;
+  }
+  body[data-page-type=service] .step-row .title h3 {
+    font-size: 2.6rem;
+  }
+  body[data-page-type=service] .programs {
+    border-left: 0;
+    border-top: 1px solid #e1e7f1;
+    padding-left: 0;
+    padding-top: 14px;
+  }
+  body[data-page-type=service] .programs ul {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  body[data-page-type=service] .personal-inner,
+  body[data-page-type=service] .flow-list {
+    grid-template-columns: 1fr;
+  }
+  body[data-page-type=service] .personal .photo {
+    min-height: 300px;
+  }
+  body[data-page-type=service] .flow-item {
+    min-height: 68px;
+  }
+}
+
+/* Contact Page
+-----------------------------*/
+body[data-page-type=contact] {
+  background: #ffffff;
+  color: #243a5a;
+}
+body[data-page-type=contact] main {
+  padding-top: 80px;
+}
+body[data-page-type=contact] .page-hero {
+  min-height: 580px;
+  max-width: 1440px;
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: 56% 44%;
+  grid-template-areas: "copy photo";
+  overflow: hidden;
+}
+body[data-page-type=contact] .page-hero .copy {
+  grid-area: copy;
+  padding: 72px 56px 72px 64px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+body[data-page-type=contact] .page-hero .photo {
+  grid-area: photo;
+  min-height: 580px;
+  background-position: center;
+  background-size: cover;
+}
+body[data-page-type=contact] .breadcrumb,
+body[data-page-type=contact] .eyebrow {
+  font-family: "Outfit", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.34em;
+}
+body[data-page-type=contact] .breadcrumb {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 56px;
+  color: #a8b4c6;
+  font-size: 1rem;
+}
+body[data-page-type=contact] .breadcrumb .cur {
+  color: #60718a;
+}
+body[data-page-type=contact] .eyebrow {
+  color: #9cafc5;
+  font-size: 1rem;
+}
+body[data-page-type=contact] .page-hero .en-title {
+  margin-bottom: 20px;
+  font-family: "Outfit", sans-serif;
+  font-size: clamp(4.4rem, 5vw, 6.4rem);
+  line-height: 1;
+  color: #234268;
+}
+body[data-page-type=contact] .page-hero h1,
+body[data-page-type=contact] h2,
+body[data-page-type=contact] h3 {
+  font-family: "Noto Serif JP", serif;
+  font-weight: 500;
+  color: #243b5b;
+}
+body[data-page-type=contact] .page-hero h1 {
+  font-size: clamp(3rem, 2.7vw, 4rem);
+  line-height: 1.7;
+  letter-spacing: 0.08em;
+}
+body[data-page-type=contact] .page-hero .sub,
+body[data-page-type=contact] .lead,
+body[data-page-type=contact] .desc,
+body[data-page-type=contact] .note {
+  color: #72839b;
+  letter-spacing: 0.08em;
+}
+body[data-page-type=contact] .page-hero .sub {
+  margin-top: 28px;
+  font-family: "Noto Serif JP", serif;
+  font-size: 1.2rem;
+  line-height: 2;
+}
+body[data-page-type=contact] .options,
+body[data-page-type=contact] .form-section {
+  padding: 112px 24px;
+}
+body[data-page-type=contact] .options-inner,
+body[data-page-type=contact] .form-inner {
+  max-width: 980px;
+  margin: 0 auto;
+}
+body[data-page-type=contact] .options-head,
+body[data-page-type=contact] .form-head {
+  text-align: center;
+}
+body[data-page-type=contact] h2 {
+  margin-top: 14px;
+  font-size: clamp(2.8rem, 3vw, 4rem);
+  line-height: 1.6;
+}
+body[data-page-type=contact] .opts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 26px;
+  margin-top: 48px;
+}
+body[data-page-type=contact] .opt {
+  position: relative;
+  min-height: 300px;
+  padding: 32px 34px;
+  border: 1px solid #dfe5ed;
+}
+body[data-page-type=contact] .opt .icon {
+  position: absolute;
+  top: 28px;
+  right: 28px;
+  width: 34px;
+  height: 34px;
+  border: 1px solid #e0e6ee;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #0f2547;
+}
+body[data-page-type=contact] .opt .n {
+  font: 1rem "Outfit", sans-serif;
+  color: #9fb0c5;
+  letter-spacing: 0.3em;
+}
+body[data-page-type=contact] .opt h3 {
+  margin-top: 12px;
+  font-size: 2rem;
+}
+body[data-page-type=contact] .opt .rule-thin {
+  width: 24px;
+  height: 1px;
+  margin-top: 24px;
+  background: #98a8bd;
+}
+body[data-page-type=contact] .opt .desc {
+  margin-top: 18px;
+  font-size: 1.1rem;
+  line-height: 2;
+}
+body[data-page-type=contact] .opt .cta {
+  margin-top: 24px;
+}
+body[data-page-type=contact] .btn {
+  min-width: 170px;
+  padding: 11px 18px;
+  border: 1px solid #2a456d;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 1.1rem;
+  letter-spacing: 0.06em;
+}
+body[data-page-type=contact] .btn-primary {
+  color: #fff;
+  background: #102b49;
+}
+body[data-page-type=contact] .btn-outline {
+  color: #2a456d;
+  background: #fff;
+}
+body[data-page-type=contact] .arrow {
+  width: 8px;
+  height: 8px;
+  border-top: 1px solid currentColor;
+  border-right: 1px solid currentColor;
+  transform: rotate(45deg);
+}
+body[data-page-type=contact] .assure {
+  padding: 94px 24px;
+  text-align: center;
+  background: #f3f0e8;
+}
+body[data-page-type=contact] .assure h3 {
+  margin-top: 16px;
+  font-size: clamp(2.3rem, 2.4vw, 3.2rem);
+  line-height: 1.8;
+}
+body[data-page-type=contact] .assure .body {
+  margin-top: 28px;
+  color: #72839b;
+  font-size: 1.1rem;
+  line-height: 2.2;
+  letter-spacing: 0.08em;
+}
+body[data-page-type=contact] .assure .quote {
+  margin-top: 28px;
+  color: #536783;
+  font-family: "Noto Serif JP", serif;
+  font-size: 1.2rem;
+  line-height: 2;
+}
+body[data-page-type=contact] .form-head .lead {
+  margin-top: 14px;
+  font-size: 1.1rem;
+  line-height: 2;
+}
+body[data-page-type=contact] form {
+  margin-top: 50px;
+}
+body[data-page-type=contact] .form-row {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 26px;
+  padding: 18px 0;
+  border-bottom: 1px solid #e5e9ef;
+}
+body[data-page-type=contact] fieldset {
+  border: 0;
+  min-width: 0;
+}
+body[data-page-type=contact] .label {
+  padding-top: 10px;
+  color: #526783;
+  font-size: 1.1rem;
+  letter-spacing: 0.08em;
+}
+body[data-page-type=contact] .req, body[data-page-type=contact] .opt-tag {
+  margin-left: 6px;
+  padding: 3px 5px;
+  font: 0.75rem "Outfit", sans-serif;
+  letter-spacing: 0.08em;
+}
+body[data-page-type=contact] .req {
+  color: #fff;
+  background: #17345b;
+}
+body[data-page-type=contact] .opt-tag {
+  color: #91a0b4;
+  border: 1px solid #d9e0e9;
+}
+body[data-page-type=contact] input:not([type=radio]):not([type=checkbox]),
+body[data-page-type=contact] textarea {
+  width: 100%;
+  border: 1px solid #e1e6ed;
+  border-radius: 0;
+  padding: 12px 14px;
+  color: #243a5a;
+  background: #fbfcfd;
+  font: inherit;
+  font-size: 1.1rem;
+}
+body[data-page-type=contact] textarea {
+  min-height: 130px;
+  resize: vertical;
+}
+body[data-page-type=contact] input::placeholder, body[data-page-type=contact] textarea::placeholder {
+  color: #aab4c2;
+}
+body[data-page-type=contact] .choices {
+  display: grid;
+  gap: 10px;
+  padding-top: 8px;
+}
+body[data-page-type=contact] .choices.horizontal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+body[data-page-type=contact] .choice {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #526783;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+body[data-page-type=contact] .choice input, body[data-page-type=contact] .consent input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+body[data-page-type=contact] .choice::before {
+  content: "";
+  width: 13px;
+  height: 13px;
+  border: 1px solid #aab6c6;
+  border-radius: 50%;
+}
+body[data-page-type=contact] .choice:has(input:checked)::before {
+  border: 4px solid #17345b;
+}
+body[data-page-type=contact] .consent {
+  margin-top: 30px;
+  padding: 18px;
+  display: flex;
+  gap: 10px;
+  background: #fbfcfd;
+  border: 1px solid #edf0f4;
+  color: #65758c;
+  font-size: 1rem;
+  line-height: 1.8;
+  cursor: pointer;
+}
+body[data-page-type=contact] .consent .box {
+  flex: 0 0 13px;
+  height: 13px;
+  margin-top: 5px;
+  border: 1px solid #aab6c6;
+}
+body[data-page-type=contact] .consent:has(input:checked) .box {
+  background: #17345b;
+  box-shadow: inset 0 0 0 3px #fff;
+}
+body[data-page-type=contact] .consent a {
+  color: #17345b;
+  text-decoration: underline;
+}
+body[data-page-type=contact] .submit-row {
+  padding-top: 34px;
+  text-align: center;
+}
+body[data-page-type=contact] .submit-row .note, body[data-page-type=contact] .submit-row .form-status {
+  margin-top: 12px;
+  font-size: 1rem;
+}
+body[data-page-type=contact] .submit-row .form-status {
+  color: #1e624f;
+}
+
+/* 404 Page
+-----------------------------*/
+.not-found-main {
+  padding-top: 80px;
+}
+.not-found {
+  min-height: calc(100vh - 80px);
+  padding: 12rem 2.4rem;
+  display: grid;
+  place-items: center;
+  background: #f8f9fb;
+  text-align: center;
+}
+.not-found__inner {
+  max-width: 680px;
+}
+.not-found__code {
+  color: #dbe4ef;
+  font-family: "Montserrat", "Noto Sans JP", sans-serif;
+  font-size: clamp(8rem, 17vw, 18rem);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  line-height: 0.85;
+}
+.not-found__eyebrow {
+  margin-top: 2.4rem;
+  color: #8ea0ba;
+  font-family: "Montserrat", "Noto Sans JP", sans-serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+.not-found h1 {
+  margin-top: 2.4rem;
+  color: #243a5a;
+  font-family: "Noto Serif JP", serif;
+  font-size: clamp(2.8rem, 4vw, 4.8rem);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  line-height: 1.65;
+}
+.not-found__message {
+  margin-top: 2.4rem;
+  color: #697b96;
+  font-size: 1.4rem;
+  letter-spacing: 0.06em;
+  line-height: 2;
+}
+.not-found__link {
+  margin-top: 3.6rem;
+  padding: 1.4rem 2.8rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  background: #17345b;
+  font-family: "Montserrat", "Noto Sans JP", sans-serif;
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  transition: background-color 0.3s ease;
+}
+.not-found__link:hover {
+  background: #28456f;
+}
+
+/* Privacy Policy
+-----------------------------*/
+.policy-hero {
+  padding: 14rem 2.4rem 8rem;
+  background: #f8f9fb;
+}
+.policy-hero__inner,
+.policy-content__inner {
+  max-width: 960px;
+  margin: 0 auto;
+}
+.policy-hero .breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #8ea0ba;
+  font-family: "Montserrat", "Noto Sans JP", sans-serif;
+  font-size: 1rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.policy-hero .breadcrumb .cur {
+  color: #60718a;
+}
+.policy-hero__eyebrow {
+  margin-top: 5.6rem;
+  color: #8ea0ba;
+  font-family: "Montserrat", "Noto Sans JP", sans-serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+.policy-hero h1 {
+  margin-top: 1.6rem;
+  color: #243a5a;
+  font-family: "Noto Serif JP", serif;
+  font-size: clamp(3.2rem, 4vw, 5.2rem);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  line-height: 1.5;
+}
+.policy-content {
+  padding: 9.6rem 2.4rem 12rem;
+  background: #ffffff;
+}
+.policy-content__inner {
+  color: #526783;
+  font-size: 1.4rem;
+  letter-spacing: 0.06em;
+  line-height: 2;
+}
+.policy-section {
+  margin-top: 5.6rem;
+  padding-top: 2.8rem;
+  border-top: 1px solid #e2e8f0;
+}
+.policy-section h2 {
+  color: #243a5a;
+  font-family: "Noto Serif JP", serif;
+  font-size: clamp(2rem, 2.4vw, 2.8rem);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  line-height: 1.6;
+}
+.policy-section p {
+  margin-top: 1.6rem;
+}
+.policy-section ul {
+  margin-top: 1.6rem;
+  padding-left: 1.6em;
+  list-style: disc;
+}
+.policy-section a {
+  color: #17345b;
+  text-decoration: underline;
+}
+@media screen and (max-width: 767px) {
+  .not-found-main {
+    padding-top: 70px;
+  }
+  .not-found {
+    min-height: calc(100vh - 70px);
+    padding: 8rem 2.4rem;
+  }
+  .policy-hero {
+    padding-top: 11rem;
+    padding-bottom: 6.4rem;
+  }
+  .policy-hero__eyebrow {
+    margin-top: 4rem;
+  }
+  .policy-content {
+    padding-top: 6.4rem;
+    padding-bottom: 8rem;
+  }
+  .policy-section {
+    margin-top: 4rem;
+    padding-top: 2.4rem;
+  }
+  body[data-page-type=contact] main {
+    padding-top: 70px;
+  }
+  body[data-page-type=contact] .page-hero {
+    display: flex;
+    flex-direction: column-reverse;
+    min-height: auto;
+  }
+  body[data-page-type=contact] .page-hero .photo {
+    min-height: 230px;
+    height: 42vw;
+  }
+  body[data-page-type=contact] .page-hero .copy {
+    padding: 34px 24px 54px;
+  }
+  body[data-page-type=contact] .breadcrumb {
+    margin-bottom: 32px;
+  }
+  body[data-page-type=contact] .options, body[data-page-type=contact] .form-section {
+    padding: 78px 24px;
+  }
+  body[data-page-type=contact] .opts {
+    grid-template-columns: 1fr;
+    margin-top: 34px;
+  }
+  body[data-page-type=contact] .opt {
+    min-height: 0;
+    padding: 28px 24px;
+  }
+  body[data-page-type=contact] .assure {
+    padding: 74px 24px;
+  }
+  body[data-page-type=contact] .form-row {
+    grid-template-columns: 1fr;
+    gap: 6px;
+    padding: 16px 0;
+  }
+  body[data-page-type=contact] .label {
+    padding-top: 0;
+  }
+  body[data-page-type=contact] .consent {
+    font-size: 0.95rem;
+  }
+}
+
+body[data-page-type=home] {
+  color: #243a5a;
+}
+body[data-page-type=home] main {
+  padding-top: 80px;
+}
+body[data-page-type=home] .hero {
+  min-height: 680px;
+  max-width: 1440px;
+  margin: 0 auto;
+  overflow: hidden;
+  background: #ffffff;
+  display: grid;
+  grid-template-columns: 43% 57%;
+  grid-template-rows: minmax(0, 1fr) 72px;
+  grid-template-areas: "copy photo" "scroll photo";
+}
+body[data-page-type=home] .hero-photo {
+  grid-area: photo;
+  background: transparent url("../img/hero-person.webp") center/cover no-repeat;
+}
+body[data-page-type=home] .hero-copy {
+  grid-area: copy;
+  min-height: 0;
+  width: 100%;
+  padding: 130px 9% 100px;
+  background: rgba(255, 255, 255, 0.96);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+body[data-page-type=home] .hero-en img {
+  display: block;
+  width: 150px;
+  height: auto;
+}
+body[data-page-type=home] .hero-sub-en {
+  margin-top: 12px;
+  font: 1rem "Outfit", sans-serif;
+  color: #8394aa;
+  letter-spacing: 0.1em;
+}
+body[data-page-type=home] .hero-jp,
+body[data-page-type=home] .about h2,
+body[data-page-type=home] .band h2,
+body[data-page-type=home] .features h2,
+body[data-page-type=home] .cta-final h2 {
+  font-family: "Noto Serif JP", serif;
+  font-weight: 500;
+  color: #243b5b;
+}
+body[data-page-type=home] .hero-jp {
+  margin-top: 24px;
+  font-size: clamp(2rem, 2.4vw, 4rem);
+  line-height: 1.7;
+  letter-spacing: 0.08em;
+}
+body[data-page-type=home] .hero-desc,
+body[data-page-type=home] .about-body,
+body[data-page-type=home] .band p,
+body[data-page-type=home] .lead,
+body[data-page-type=home] .desc,
+body[data-page-type=home] .cta-final .sub {
+  color: #72839b;
+  letter-spacing: 0.08em;
+  line-height: 2;
+}
+body[data-page-type=home] .hero-desc {
+  margin-top: 22px;
+  font-size: 1.1rem;
+}
+body[data-page-type=home] .hero-ctas,
+body[data-page-type=home] .cta-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+body[data-page-type=home] .btn {
+  min-width: 160px;
+  padding: 11px 18px;
+  border: 1px solid #2a456d;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 1.05rem;
+  letter-spacing: 0.06em;
+}
+body[data-page-type=home] .btn-primary {
+  color: #fff;
+  background: #102b49;
+}
+body[data-page-type=home] .btn-outline {
+  color: #2a456d;
+  background: #fff;
+}
+body[data-page-type=home] .arrow {
+  width: 8px;
+  height: 8px;
+  border-top: 1px solid currentColor;
+  border-right: 1px solid currentColor;
+  transform: rotate(45deg);
+}
+body[data-page-type=home] .hero-vertical {
+  grid-area: photo;
+  align-self: center;
+  justify-self: end;
+  margin-right: 5%;
+  writing-mode: vertical-rl;
+  color: #526783;
+  font: 1.8rem "Noto Serif JP", serif;
+  letter-spacing: 0.28em;
+}
+body[data-page-type=home] .hero-scroll {
+  grid-area: scroll;
+  align-self: end;
+  justify-self: start;
+  margin: 0 0 28px 9%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  color: #234268;
+  font: 0.9rem "Outfit", sans-serif;
+  letter-spacing: 0.2em;
+}
+body[data-page-type=home] .hero-scroll .line {
+  width: 1px;
+  height: 36px;
+  background: #234268;
+}
+body[data-page-type=home] .hero-scroll .label {
+  writing-mode: vertical-rl;
+}
+body[data-page-type=home] .eyebrow {
+  color: #fff;
+  font: 1rem "Outfit", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.34em;
+}
+body[data-page-type=home] .section,
+body[data-page-type=home] .support,
+body[data-page-type=home] .features,
+body[data-page-type=home] .cta-final {
+  padding: 120px 7%;
+}
+body[data-page-type=home] .about {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 45%;
+  gap: 9%;
+  align-items: center;
+}
+body[data-page-type=home] .about h2 {
+  margin-top: 14px;
+  font-size: clamp(2.8rem, 3vw, 4.2rem);
+  line-height: 1.65;
+}
+body[data-page-type=home] .about .accent {
+  background: linear-gradient(90deg, #273b56, #6e829d);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+body[data-page-type=home] .about-body {
+  margin-top: 28px;
+  font-size: 1.1rem;
+}
+body[data-page-type=home] .about-body p + p {
+  margin-top: 16px;
+}
+body[data-page-type=home] .about-photo {
+  min-height: 390px;
+  background: url("../img/about-women.png") center/cover no-repeat;
+}
+body[data-page-type=home] .text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 28px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #68809e;
+  color: #294563;
+  font-size: 1.1rem;
+}
+body[data-page-type=home] .worries {
+  padding: 112px 7%;
+  background: #f3f0e8;
+  text-align: center;
+}
+body[data-page-type=home] .worries .eyebrow {
+  color: #71849c;
+}
+body[data-page-type=home] .support .eyebrow {
+  color: #71849c;
+}
+body[data-page-type=home] .worries-inner {
+  max-width: 900px;
+  margin: 0 auto;
+}
+body[data-page-type=home] .worries h2,
+body[data-page-type=home] .support h2,
+body[data-page-type=home] .features h2 {
+  margin-top: 14px;
+  font: 500 clamp(2.6rem, 2.8vw, 3.8rem)/1.6 "Noto Serif JP", serif;
+  color: #243b5b;
+}
+body[data-page-type=home] .worries-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  margin-top: 42px;
+  border-top: 1px solid #ddd8ce;
+  border-left: 1px solid #ddd8ce;
+}
+body[data-page-type=home] .worry {
+  display: flex;
+  gap: 22px;
+  padding: 22px;
+  border-right: 1px solid #ddd8ce;
+  border-bottom: 1px solid #ddd8ce;
+  text-align: left;
+}
+body[data-page-type=home] .worry .num,
+body[data-page-type=home] .step .num,
+body[data-page-type=home] .feat .fnum {
+  color: #9cafc5;
+  font: 1rem "Outfit", sans-serif;
+  letter-spacing: 0.2em;
+  font-size: 4rem;
+}
+body[data-page-type=home] .step .num {
+  font-size: 2rem;
+}
+body[data-page-type=home] .worry .txt {
+  color: #526783;
+  line-height: 1.8;
+}
+body[data-page-type=home] .worries-msg {
+  margin-top: 44px;
+  color: #72839b;
+  line-height: 2;
+  letter-spacing: 0.08em;
+}
+body[data-page-type=home] .worries-msg strong {
+  color: #243b5b;
+  font-weight: 500;
+  font-size: 1.5em;
+}
+body[data-page-type=home] .band {
+  min-height: 340px;
+  padding: 116px 24px;
+  background: url("../img/mission-landscape.jpg") center/cover no-repeat;
+  text-align: center;
+}
+body[data-page-type=home] .band h2 {
+  color: #fff;
+  margin-top: 14px;
+  font-size: clamp(2.6rem, 3vw, 4rem);
+}
+body[data-page-type=home] .band p {
+  margin-top: 18px;
+  color: #fff;
+}
+body[data-page-type=home] .sec-head {
+  max-width: 1180px;
+  margin: 0 auto 48px;
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 40px;
+}
+body[data-page-type=home] .lead {
+  font-size: 1.1rem;
+}
+body[data-page-type=home] .steps {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+}
+body[data-page-type=home] .step .rule {
+  width: 24px;
+  height: 1px;
+  margin-top: 14px;
+  background: #9cafc5;
+}
+body[data-page-type=home] .step h3 {
+  margin-top: 18px;
+  font: 500 1.7rem/1.5 "Noto Serif JP", serif;
+  color: #243b5b;
+}
+body[data-page-type=home] .step .desc {
+  margin-top: 10px;
+  font-size: 1rem;
+}
+body[data-page-type=home] .thumb {
+  aspect-ratio: 1.25;
+  margin-top: 20px;
+  background-position: center;
+  background-size: cover;
+}
+body[data-page-type=home] .s1 .thumb {
+  background-image: url("../img/detail-hands.jpg");
+}
+body[data-page-type=home] .s2 .thumb {
+  background-image: url("../img/support-work.jpg");
+}
+body[data-page-type=home] .s3 .thumb {
+  background-image: url("../img/about-meeting.jpg");
+}
+body[data-page-type=home] .s4 .thumb {
+  background-image: url("../img/hero-person.jpg");
+}
+body[data-page-type=home] .support-cta {
+  text-align: center;
+  margin-top: 42px;
+}
+body[data-page-type=home] .features {
+  background: #f7f8f8;
+}
+body[data-page-type=home] .features-inner {
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: center;
+}
+body[data-page-type=home] .feats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 52px;
+}
+body[data-page-type=home] .feat {
+  padding: 0 30px;
+  border-right: 1px solid #dfe4e9;
+}
+body[data-page-type=home] .feat:last-child {
+  border-right: 0;
+}
+body[data-page-type=home] .feat .fnum {
+  font-size: 4.2rem;
+  color: #294563;
+  letter-spacing: 0.02em;
+}
+body[data-page-type=home] .fdot {
+  width: 5px;
+  height: 5px;
+  margin: 14px auto 20px;
+  background: #8195ae;
+  border-radius: 50%;
+}
+body[data-page-type=home] .feat h3 {
+  font: 500 1.35rem/1.8 "Noto Serif JP", serif;
+  color: #526783;
+}
+body[data-page-type=home] .cta-final {
+  background: #fff;
+}
+body[data-page-type=home] .cta-wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 42%;
+  gap: 8%;
+  align-items: center;
+}
+body[data-page-type=home] .cta-final h2 {
+  margin-top: 14px;
+  font-size: clamp(2.8rem, 3vw, 4.2rem);
+  line-height: 1.65;
+}
+body[data-page-type=home] .cta-final .sub {
+  margin-top: 20px;
+  font-size: 1.05rem;
+}
+body[data-page-type=home] .cta-photo {
+  min-height: 360px;
+  background: url("../img/cta-portrait.jpg") center/cover no-repeat;
+}
+@media screen and (max-width: 767px) {
+  body[data-page-type=home] main {
+    padding-top: 70px;
+  }
+  body[data-page-type=home] .hero {
+    min-height: auto;
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto;
+    grid-template-areas: "photo" "copy";
+  }
+  body[data-page-type=home] .hero-photo {
+    min-height: 260px;
+    height: 72vw;
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0) 55%, #fff 100%), url("../img/hero-person_sp.webp") center 25%/cover no-repeat;
+  }
+  body[data-page-type=home] .hero-copy {
+    min-height: auto;
+    padding: 52px 24px 0;
+  }
+  body[data-page-type=home] .hero-en img {
+    width: 120px;
+  }
+  body[data-page-type=home] .hero-vertical {
+    display: none;
+  }
+  body[data-page-type=home] .hero-scroll {
+    display: none;
+  }
+  body[data-page-type=home] .hero-ctas,
+  body[data-page-type=home] .cta-btns {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  body[data-page-type=home] .btn {
+    width: 100%;
+  }
+  body[data-page-type=home] .section,
+  body[data-page-type=home] .support,
+  body[data-page-type=home] .features,
+  body[data-page-type=home] .cta-final {
+    padding: 78px 24px;
+  }
+  body[data-page-type=home] .about,
+  body[data-page-type=home] .cta-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+    align-items: stretch;
+  }
+  body[data-page-type=home] .about-photo,
+  body[data-page-type=home] .cta-photo {
+    min-height: 280px;
+  }
+  body[data-page-type=home] .worries {
+    padding: 78px 24px;
+  }
+  body[data-page-type=home] .worries-list,
+  body[data-page-type=home] .steps,
+  body[data-page-type=home] .feats {
+    grid-template-columns: 1fr;
+  }
+  body[data-page-type=home] .worry {
+    padding: 18px;
+  }
+  body[data-page-type=home] .band {
+    min-height: 300px;
+    padding: 90px 24px;
+  }
+  body[data-page-type=home] .sec-head {
+    display: block;
+    margin-bottom: 34px;
+  }
+  body[data-page-type=home] .lead {
+    margin-top: 20px;
+  }
+  body[data-page-type=home] .step + .step {
+    padding-top: 28px;
+    border-top: 1px solid #e0e5eb;
+  }
+  body[data-page-type=home] .feat {
+    padding: 22px 0;
+    border-right: 0;
+    border-bottom: 1px solid #dfe4e9;
+  }
+  body[data-page-type=home] .feat:last-child {
+    border-bottom: 0;
   }
 }
 

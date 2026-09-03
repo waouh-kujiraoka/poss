@@ -27,6 +27,7 @@
     line-height: 1.4;
     color: $color-navy;
     margin-bottom: 1.6rem;
+    font-family: $font-heading;
 
     @include mqMin(md) {
       font-size: 3.8rem;

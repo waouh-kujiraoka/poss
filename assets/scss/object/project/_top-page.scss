@@ -1,0 +1,557 @@
+@use "../../global" as *;
+
+body[data-page-type="home"] {
+  color: #243a5a;
+
+  main {
+    padding-top: 80px;
+  }
+
+  .hero {
+    min-height: 680px;
+    max-width: 1440px;
+    margin: 0 auto;
+    overflow: hidden;
+    background: $color-white;
+    display: grid;
+    grid-template-columns: 43% 57%;
+    grid-template-rows: minmax(0, 1fr) 72px;
+    grid-template-areas:
+      "copy photo"
+      "scroll photo";
+  }
+
+  .hero-photo {
+    grid-area: photo;
+    background: transparent url("../img/hero-person.webp") center / cover no-repeat;
+  }
+
+  .hero-copy {
+    grid-area: copy;
+    min-height: 0;
+    width: 100%;
+    padding: 130px 9% 100px;
+    background: rgba(255, 255, 255, 0.96);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .hero-en {
+    img {
+      display: block;
+      width: 150px;
+      height: auto;
+    }
+  }
+
+  .hero-sub-en {
+    margin-top: 12px;
+    font: 1rem $font-display;
+    color: #8394aa;
+    letter-spacing: .1em;
+  }
+
+  .hero-jp,
+  .about h2,
+  .band h2,
+  .features h2,
+  .cta-final h2 {
+    font-family: $font-heading;
+    font-weight: 500;
+    color: #243b5b;
+  }
+
+  .hero-jp {
+    margin-top: 24px;
+    font-size: clamp(2rem, 2.4vw, 4rem);
+    line-height: 1.7;
+    letter-spacing: .08em;
+  }
+
+  .hero-desc,
+  .about-body,
+  .band p,
+  .lead,
+  .desc,
+  .cta-final .sub {
+    color: #72839b;
+    letter-spacing: .08em;
+    line-height: 2;
+  }
+
+  .hero-desc {
+    margin-top: 22px;
+    font-size: 1.1rem;
+  }
+
+  .hero-ctas,
+  .cta-btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+  }
+
+  .btn {
+    min-width: 160px;
+    padding: 11px 18px;
+    border: 1px solid #2a456d;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-size: 1.05rem;
+    letter-spacing: .06em;
+  }
+
+  .btn-primary {
+    color: #fff;
+    background: #102b49;
+  }
+
+  .btn-outline {
+    color: #2a456d;
+    background: #fff;
+  }
+
+  .arrow {
+    width: 8px;
+    height: 8px;
+    border-top: 1px solid currentColor;
+    border-right: 1px solid currentColor;
+    transform: rotate(45deg);
+  }
+
+  .hero-vertical {
+    grid-area: photo;
+    align-self: center;
+    justify-self: end;
+    margin-right: 5%;
+    writing-mode: vertical-rl;
+    color: #526783;
+    font: 1.8rem $font-heading;
+    letter-spacing: .28em;
+  }
+
+  .hero-scroll {
+    grid-area: scroll;
+    align-self: end;
+    justify-self: start;
+    margin: 0 0 28px 9%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    color: #234268;
+    font: .9rem $font-display;
+    letter-spacing: .2em;
+  }
+
+  .hero-scroll .line {
+    width: 1px;
+    height: 36px;
+    background: #234268;
+  }
+
+  .hero-scroll .label {
+    writing-mode: vertical-rl;
+  }
+
+  .eyebrow {
+    color: #fff;
+    font: 1rem $font-display;
+    text-transform: uppercase;
+    letter-spacing: .34em;
+  }
+
+  .section,
+  .support,
+  .features,
+  .cta-final {
+    padding: 120px 7%;
+  }
+
+  .about {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 45%;
+    gap: 9%;
+    align-items: center;
+  }
+
+  .about h2 {
+    margin-top: 14px;
+    font-size: clamp(2.8rem, 3vw, 4.2rem);
+    line-height: 1.65;
+  }
+
+  .about .accent {
+    // color: #273b56;
+    // グラデーション
+    background: linear-gradient(90deg, #273b56, #6e829d);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .about-body {
+    margin-top: 28px;
+    font-size: 1.1rem;
+  }
+
+  .about-body p + p {
+    margin-top: 16px;
+  }
+
+  .about-photo {
+    min-height: 390px;
+    background: url("../img/about-women.png") center / cover no-repeat;
+  }
+
+  .text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 28px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #68809e;
+    color: #294563;
+    font-size: 1.1rem;
+  }
+
+  .worries {
+    padding: 112px 7%;
+    background: #f3f0e8;
+    text-align: center;
+  }
+
+  .worries .eyebrow {
+    color: #71849c;
+  }
+
+  .support .eyebrow {
+    color: #71849c;
+  }
+
+  .worries-inner {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .worries h2,
+  .support h2,
+  .features h2 {
+    margin-top: 14px;
+    font: 500 clamp(2.6rem, 2.8vw, 3.8rem)/1.6 $font-heading;
+    color: #243b5b;
+  }
+
+  .worries-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    margin-top: 42px;
+    border-top: 1px solid #ddd8ce;
+    border-left: 1px solid #ddd8ce;
+  }
+
+  .worry {
+    display: flex;
+    gap: 22px;
+    padding: 22px;
+    border-right: 1px solid #ddd8ce;
+    border-bottom: 1px solid #ddd8ce;
+    text-align: left;
+  }
+
+  .worry .num,
+  .step .num,
+  .feat .fnum {
+    color: #9cafc5;
+    font: 1rem $font-display;
+    letter-spacing: .2em;
+    font-size: 4rem;
+  }
+  
+  .step .num {
+    font-size: 2rem;
+  }
+
+  .worry .txt {
+    color: #526783;
+    line-height: 1.8;
+  }
+
+  .worries-msg {
+    margin-top: 44px;
+    color: #72839b;
+    line-height: 2;
+    letter-spacing: .08em;
+  }
+
+  .worries-msg strong {
+    color: #243b5b;
+    font-weight: 500;
+    font-size: 1.5em;
+  }
+
+  .band {
+    min-height: 340px;
+    padding: 116px 24px;
+    background: url("../img/mission-landscape.jpg") center / cover no-repeat;
+    text-align: center;
+  }
+
+  .band h2 {
+    color: #fff;
+    margin-top: 14px;
+    font-size: clamp(2.6rem, 3vw, 4rem);
+  }
+
+  .band p {
+    margin-top: 18px;
+    color: #fff;
+  }
+
+  .sec-head {
+    max-width: 1180px;
+    margin: 0 auto 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 40px;
+  }
+
+  .lead {
+    font-size: 1.1rem;
+  }
+
+  .steps {
+    max-width: 1180px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+  }
+
+  .step .rule {
+    width: 24px;
+    height: 1px;
+    margin-top: 14px;
+    background: #9cafc5;
+  }
+
+  .step h3 {
+    margin-top: 18px;
+    font: 500 1.7rem/1.5 $font-heading;
+    color: #243b5b;
+  }
+
+  .step .desc {
+    margin-top: 10px;
+    font-size: 1rem;
+  }
+
+  .thumb {
+    aspect-ratio: 1.25;
+    margin-top: 20px;
+    background-position: center;
+    background-size: cover;
+  }
+
+  .s1 .thumb { background-image: url("../img/detail-hands.jpg"); }
+  .s2 .thumb { background-image: url("../img/support-work.jpg"); }
+  .s3 .thumb { background-image: url("../img/about-meeting.jpg"); }
+  .s4 .thumb { background-image: url("../img/hero-person.jpg"); }
+
+  .support-cta {
+    text-align: center;
+    margin-top: 42px;
+  }
+
+  .features {
+    background: #f7f8f8;
+  }
+
+  .features-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .feats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    margin-top: 52px;
+  }
+
+  .feat {
+    padding: 0 30px;
+    border-right: 1px solid #dfe4e9;
+  }
+
+  .feat:last-child {
+    border-right: 0;
+  }
+
+  .feat .fnum {
+    font-size: 4.2rem;
+    color: #294563;
+    letter-spacing: .02em;
+  }
+
+  .fdot {
+    width: 5px;
+    height: 5px;
+    margin: 14px auto 20px;
+    background: #8195ae;
+    border-radius: 50%;
+  }
+
+  .feat h3 {
+    font: 500 1.35rem/1.8 $font-heading;
+    color: #526783;
+  }
+
+  .cta-final {
+    background: #fff;
+  }
+
+  .cta-wrap {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 42%;
+    gap: 8%;
+    align-items: center;
+  }
+
+  .cta-final h2 {
+    margin-top: 14px;
+    font-size: clamp(2.8rem, 3vw, 4.2rem);
+    line-height: 1.65;
+  }
+
+  .cta-final .sub {
+    margin-top: 20px;
+    font-size: 1.05rem;
+  }
+
+  .cta-photo {
+    min-height: 360px;
+    background: url("../img/cta-portrait.jpg") center / cover no-repeat;
+  }
+
+  @media screen and (max-width: 767px) {
+    main { padding-top: 70px; }
+
+    .hero {
+      min-height: auto;
+      display: grid;
+      grid-template-columns: 1fr;
+      grid-template-rows: auto auto;
+      grid-template-areas:
+        "photo"
+        "copy";
+    }
+
+    .hero-photo {
+      min-height: 260px;
+      height: 72vw;
+      background: linear-gradient(to bottom, rgba(255, 255, 255, 0) 55%, #fff 100%), url("../img/hero-person_sp.webp") center 25% / cover no-repeat;
+    }
+
+    .hero-copy {
+      min-height: auto;
+      padding: 52px 24px 0;
+    }
+
+    .hero-en {
+      img {
+        width: 120px;
+      }
+    }
+
+    .hero-vertical {
+      display: none;
+    }
+
+    .hero-scroll {
+      display: none;
+    }
+
+    .hero-ctas,
+    .cta-btns {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .btn {
+      width: 100%;
+    }
+
+    .section,
+    .support,
+    .features,
+    .cta-final {
+      padding: 78px 24px;
+    }
+
+    .about,
+    .cta-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 36px;
+      align-items: stretch;
+    }
+
+    .about-photo,
+    .cta-photo {
+      min-height: 280px;
+    }
+
+    .worries {
+      padding: 78px 24px;
+    }
+
+    .worries-list,
+    .steps,
+    .feats {
+      grid-template-columns: 1fr;
+    }
+
+    .worry {
+      padding: 18px;
+    }
+
+    .band {
+      min-height: 300px;
+      padding: 90px 24px;
+    }
+
+    .sec-head {
+      display: block;
+      margin-bottom: 34px;
+    }
+
+    .lead {
+      margin-top: 20px;
+    }
+
+    .step + .step {
+      padding-top: 28px;
+      border-top: 1px solid #e0e5eb;
+    }
+
+    .feat {
+      padding: 22px 0;
+      border-right: 0;
+      border-bottom: 1px solid #dfe4e9;
+    }
+
+    .feat:last-child {
+      border-bottom: 0;
+    }
+  }
+}

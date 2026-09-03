@@ -14,6 +14,14 @@
   }
 }
 
+.pc-only {
+  display: inline;
+
+  @include mqMax(md) {
+    display: none !important;
+  }
+}
+
 .u-center {
   text-align: center;
 }

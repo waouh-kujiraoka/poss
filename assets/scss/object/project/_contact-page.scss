@@ -1,0 +1,241 @@
+@use "../../global" as *;
+
+/* Contact Page
+-----------------------------*/
+body[data-page-type="contact"] {
+  background: $color-white;
+  color: #243a5a;
+
+  main { padding-top: 80px; }
+
+  .page-hero {
+    min-height: 580px;
+    max-width: 1440px;
+    margin-inline: auto;
+    display: grid;
+    grid-template-columns: 56% 44%;
+    grid-template-areas: "copy photo";
+    overflow: hidden;
+  }
+
+  .page-hero .copy {
+    grid-area: copy;
+    padding: 72px 56px 72px 64px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .page-hero .photo {
+    grid-area: photo;
+    min-height: 580px;
+    background-position: center;
+    background-size: cover;
+  }
+
+  .breadcrumb,
+  .eyebrow {
+    font-family: $font-display;
+    text-transform: uppercase;
+    letter-spacing: 0.34em;
+  }
+
+  .breadcrumb {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 56px;
+    color: #a8b4c6;
+    font-size: 1rem;
+
+    .cur { color: #60718a; }
+  }
+
+  .eyebrow { color: #9cafc5; font-size: 1rem; }
+
+  .page-hero .en-title {
+    margin-bottom: 20px;
+    font-family: $font-display;
+    font-size: clamp(4.4rem, 5vw, 6.4rem);
+    line-height: 1;
+    color: #234268;
+  }
+
+  .page-hero h1,
+  h2,
+  h3 {
+    font-family: $font-heading;
+    font-weight: 500;
+    color: #243b5b;
+  }
+
+  .page-hero h1 {
+    font-size: clamp(3rem, 2.7vw, 4rem);
+    line-height: 1.7;
+    letter-spacing: 0.08em;
+  }
+
+  .page-hero .sub,
+  .lead,
+  .desc,
+  .note {
+    color: #72839b;
+    letter-spacing: 0.08em;
+  }
+
+  .page-hero .sub {
+    margin-top: 28px;
+    font-family: $font-heading;
+    font-size: 1.2rem;
+    line-height: 2;
+  }
+
+  .options,
+  .form-section { padding: 112px 24px; }
+
+  .options-inner,
+  .form-inner { max-width: 980px; margin: 0 auto; }
+
+  .options-head,
+  .form-head { text-align: center; }
+
+  h2 { margin-top: 14px; font-size: clamp(2.8rem, 3vw, 4rem); line-height: 1.6; }
+
+  .opts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 26px;
+    margin-top: 48px;
+  }
+
+  .opt {
+    position: relative;
+    min-height: 300px;
+    padding: 32px 34px;
+    border: 1px solid #dfe5ed;
+
+    .icon {
+      position: absolute;
+      top: 28px;
+      right: 28px;
+      width: 34px;
+      height: 34px;
+      border: 1px solid #e0e6ee;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: #0f2547;
+    }
+
+    .n { font: 1rem $font-display; color: #9fb0c5; letter-spacing: 0.3em; }
+    h3 { margin-top: 12px; font-size: 2rem; }
+    .rule-thin { width: 24px; height: 1px; margin-top: 24px; background: #98a8bd; }
+    .desc { margin-top: 18px; font-size: 1.1rem; line-height: 2; }
+    .cta { margin-top: 24px; }
+  }
+
+  .btn {
+    min-width: 170px;
+    padding: 11px 18px;
+    border: 1px solid #2a456d;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-size: 1.1rem;
+    letter-spacing: 0.06em;
+  }
+
+  .btn-primary { color: #fff; background: #102b49; }
+  .btn-outline { color: #2a456d; background: #fff; }
+  .arrow { width: 8px; height: 8px; border-top: 1px solid currentColor; border-right: 1px solid currentColor; transform: rotate(45deg); }
+
+  .assure {
+    padding: 94px 24px;
+    text-align: center;
+    background: #f3f0e8;
+
+    h3 { margin-top: 16px; font-size: clamp(2.3rem, 2.4vw, 3.2rem); line-height: 1.8; }
+    .body { margin-top: 28px; color: #72839b; font-size: 1.1rem; line-height: 2.2; letter-spacing: 0.08em; }
+    .quote { margin-top: 28px; color: #536783; font-family: $font-heading; font-size: 1.2rem; line-height: 2; }
+  }
+
+  .form-head .lead { margin-top: 14px; font-size: 1.1rem; line-height: 2; }
+  form { margin-top: 50px; }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 26px;
+    padding: 18px 0;
+    border-bottom: 1px solid #e5e9ef;
+  }
+
+  fieldset { border: 0; min-width: 0; }
+  .label { padding-top: 10px; color: #526783; font-size: 1.1rem; letter-spacing: 0.08em; }
+  .req, .opt-tag { margin-left: 6px; padding: 3px 5px; font: 0.75rem $font-display; letter-spacing: 0.08em; }
+  .req { color: #fff; background: #17345b; }
+  .opt-tag { color: #91a0b4; border: 1px solid #d9e0e9; }
+
+  input:not([type="radio"]):not([type="checkbox"]),
+  textarea {
+    width: 100%;
+    border: 1px solid #e1e6ed;
+    border-radius: 0;
+    padding: 12px 14px;
+    color: #243a5a;
+    background: #fbfcfd;
+    font: inherit;
+    font-size: 1.1rem;
+  }
+
+  textarea { min-height: 130px; resize: vertical; }
+  input::placeholder, textarea::placeholder { color: #aab4c2; }
+
+  .choices { display: grid; gap: 10px; padding-top: 8px; }
+  .choices.horizontal { display: flex; flex-wrap: wrap; gap: 24px; }
+  .choice { display: inline-flex; align-items: center; gap: 8px; color: #526783; font-size: 1.1rem; cursor: pointer; }
+  .choice input, .consent input { position: absolute; opacity: 0; pointer-events: none; }
+  .choice::before { content: ""; width: 13px; height: 13px; border: 1px solid #aab6c6; border-radius: 50%; }
+  .choice:has(input:checked)::before { border: 4px solid #17345b; }
+
+  .consent {
+    margin-top: 30px;
+    padding: 18px;
+    display: flex;
+    gap: 10px;
+    background: #fbfcfd;
+    border: 1px solid #edf0f4;
+    color: #65758c;
+    font-size: 1rem;
+    line-height: 1.8;
+    cursor: pointer;
+
+    .box { flex: 0 0 13px; height: 13px; margin-top: 5px; border: 1px solid #aab6c6; }
+    &:has(input:checked) .box { background: #17345b; box-shadow: inset 0 0 0 3px #fff; }
+    a { color: #17345b; text-decoration: underline; }
+  }
+
+  .submit-row {
+    padding-top: 34px;
+    text-align: center;
+
+    .note, .form-status { margin-top: 12px; font-size: 1rem; }
+    .form-status { color: #1e624f; }
+  }
+
+  @media screen and (max-width: 767px) {
+    main { padding-top: 70px; }
+    .page-hero { display: flex; flex-direction: column-reverse; min-height: auto; }
+    .page-hero .photo { min-height: 230px; height: 42vw; }
+    .page-hero .copy { padding: 34px 24px 54px; }
+    .breadcrumb { margin-bottom: 32px; }
+    .options, .form-section { padding: 78px 24px; }
+    .opts { grid-template-columns: 1fr; margin-top: 34px; }
+    .opt { min-height: 0; padding: 28px 24px; }
+    .assure { padding: 74px 24px; }
+    .form-row { grid-template-columns: 1fr; gap: 6px; padding: 16px 0; }
+    .label { padding-top: 0; }
+    .consent { font-size: 0.95rem; }
+  }
+}

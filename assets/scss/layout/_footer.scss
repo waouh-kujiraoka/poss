@@ -3,100 +3,188 @@
 /* Footer Layout
 -----------------------------*/
 .l-footer {
-  background-color: $color-bg-footer;
-  padding: 6rem 0 4rem;
+  background-color: $color-white;
+  border-top: 1px solid $color-border;
+  padding: 7.2rem 0 3.8rem;
   color: $color-text;
 
   &__inner {
-    max-width: 1280px;
+    max-width: 1600px;
     margin: 0 auto;
-    padding: 0 2.4rem;
+    padding: 0 5.6rem;
     display: grid;
     grid-template-columns: 1fr;
-    gap: 4rem;
+    gap: 4.2rem;
 
     @include mqMin(md) {
-      grid-template-columns: 2fr 1fr 1.5fr;
-      padding: 0 4rem;
-      gap: 4rem;
+      grid-template-columns: 1.35fr 1fr 1fr 1fr;
+      gap: 5.6rem;
     }
   }
 
-  &__info {
+  &__group {
     display: flex;
     flex-direction: column;
   }
 
+  &__group--brand {
+    padding-right: 2rem;
+  }
+
+  &__group-title {
+    margin: 0 0 2.2rem;
+    font-size: 1.2rem;
+    letter-spacing: 0.38em;
+    color: #8ea0ba;
+    font-family: $font-ui;
+    font-weight: 700;
+  }
+
+  &__list {
+    display: grid;
+    gap: 1.4rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
   &__logo {
-    font-size: 2.4rem;
-    font-weight: 800;
-    letter-spacing: 0.12em;
-    color: $color-navy;
-    font-family: 'Montserrat', sans-serif;
-    margin-bottom: 1.6rem;
+    display: inline-flex;
+    align-items: center;
+    margin-bottom: 2.2rem;
+
+    img {
+      display: block;
+    }
+
+    &-mark {
+      width: 40px;
+      height: 50px;
+      // margin-right: 16px;
+    }
+
+    &-text {
+      width: 150px;
+      height: auto;
+    }
   }
 
   &__desc {
-    font-size: 1.3rem;
-    line-height: 1.8;
-    color: $color-text-sub;
-    margin-bottom: 2.4rem;
+    font-size: 1.8rem;
+    line-height: 1.9;
+    color: #627592;
+    margin: 0;
   }
 
   &__copyright {
     font-size: 1.1rem;
-    color: $color-text-muted;
-    font-family: 'Montserrat', sans-serif;
-    margin-top: auto;
-  }
-
-  &__nav {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1.2rem 2.4rem;
+    color: #a2afc1;
+    font-family: $font-ui;
+    margin: 0;
+    letter-spacing: 0.08em;
   }
 
   &__nav-link {
-    font-size: 1.3rem;
-    color: $color-text;
-    font-family: 'Montserrat', 'Noto Sans JP', sans-serif;
+    font-size: 1.9rem;
+    color: #304766;
+    font-family: $font-base;
+    line-height: 1.45;
+    text-decoration: none;
 
     &:hover {
       color: $color-navy;
     }
   }
 
-  &__actions {
+  &__bottom {
+    max-width: 1600px;
+    margin: 5.8rem auto 0;
+    padding: 2.8rem 5.6rem 0;
+    border-top: 1px solid $color-border;
     display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 2rem;
-
-    @include mqMin(md) {
-      align-items: flex-end;
-    }
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.6rem;
   }
 
   &__sns {
     display: flex;
-    gap: 1.2rem;
+    gap: 1.4rem;
   }
 
   &__sns-icon {
-    width: 36px;
-    height: 36px;
+    width: 44px;
+    height: 44px;
     border-radius: 50%;
-    background-color: $color-navy;
-    color: $color-white;
+    border: 1px solid #d9e2ee;
+    background-color: $color-white;
+    color: #9caec4;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.4rem;
+    font-size: 1.7rem;
     transition: opacity 0.3s ease, transform 0.3s ease;
 
     &:hover {
-      opacity: 0.85;
+      opacity: 1;
       transform: translateY(-2px);
+      color: $color-navy;
+      border-color: #c7d5e7;
+    }
+
+    .x-mark {
+      font-family: Arial, sans-serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+  }
+
+  @include mqMax(md) {
+    padding: 4.8rem 0 2.8rem;
+
+    &__inner {
+      padding: 0 2.4rem;
+      gap: 3.2rem;
+    }
+
+    &__group-title {
+      margin-bottom: 1.2rem;
+    }
+
+    &__logo {
+      margin-bottom: 1.4rem;
+
+      img {
+        &.l-footer__logo-mark {
+          width: 50px;
+          height: 60px;
+          // margin-right: 12px;
+        }
+
+        &.l-footer__logo-text {
+          width: 112px;
+        }
+      }
+    }
+
+    &__desc {
+      font-size: 1.4rem;
+    }
+
+    &__nav-link {
+      font-size: 1.6rem;
+    }
+
+    &__bottom {
+      margin-top: 3.8rem;
+      padding: 2rem 2.4rem 0;
+    }
+
+    &__sns-icon {
+      width: 40px;
+      height: 40px;
+      font-size: 1.5rem;
     }
   }
 }

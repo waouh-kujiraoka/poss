@@ -46,7 +46,7 @@
     font-weight: 800;
     line-height: 1;
     color: $color-navy;
-    font-family: 'Montserrat', sans-serif;
+    font-family: $font-ui;
     margin-bottom: 1.2rem;
     position: relative;
     display: inline-block;
@@ -87,6 +87,7 @@
     font-weight: 700;
     color: $color-navy;
     line-height: 1.5;
+    font-family: $font-heading;
 
     @include mqMin(md) {
       font-size: 2rem;
