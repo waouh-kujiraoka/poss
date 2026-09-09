@@ -199,6 +199,45 @@ body[data-page-type="contact"] {
   .choice::before { content: ""; width: 13px; height: 13px; border: 1px solid #aab6c6; border-radius: 50%; }
   .choice:has(input:checked)::before { border: 4px solid #17345b; }
 
+  .wpcf7-list-item-label {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #526783;
+    font-size: 1.1rem;
+    cursor: pointer;
+
+    // &::before,
+    // &::after {
+    //   display: block !important;
+    //   flex: 0 0 13px;
+    //   width: 13px !important;
+    //   min-width: 13px;
+    //   height: 13px !important;
+    //   min-height: 13px;
+    //   content: "" !important;
+    // }
+
+    // &::before {
+    //   border: 1px solid #aab6c6 !important;
+    //   border-radius: 50% !important;
+    // }
+
+    // &::after {
+    //   position: absolute;
+    //   top: 4px;
+    //   left: 4px;
+    //   width: 5px;
+    //   height: 5px;
+    //   border-radius: 50%;
+    //   background: #17345b;
+    //   opacity: 0;
+    // }
+  }
+
+  // .wpcf7-list-item input:checked + .wpcf7-list-item-label::after { opacity: 1; }
+
   .consent {
     margin-top: 30px;
     padding: 18px;

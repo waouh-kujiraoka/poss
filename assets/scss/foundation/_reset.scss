@@ -104,6 +104,7 @@ textarea {
   font-weight: inherit;
   font-style: inherit;
   font-family: inherit;
+  vertical-align: middle;
 }
 
 button {
@@ -117,6 +118,7 @@ select {
 
 input {
   line-height: normal;
+  vertical-align: -webkit-baseline-middle;
 }
 
 button,
